@@ -1,0 +1,98 @@
+
+---
+description: Financial domain and accounting invariants
+globs: ["src/domain/**/*.ts", "src/services/**/*.ts", "prisma/schema.prisma"]
+alwaysApply: false
+---
+
+# Financial Domain Rules
+
+## Property
+
+Initial purchase data:
+
+- Purchase price: 280000 EUR.
+- Property valuation: 315000 EUR.
+- Initial mortgage: 252000 EUR.
+- Interest rate: 2.05% fixed.
+- Term: 360 months.
+- Mortgage start date: 2026-10-16.
+
+## Owners
+
+Owner A: Kevin
+- Initial declared contribution: 23267 EUR.
+
+Owner B: Partner
+- Initial declared contribution: 43267 EUR.
+
+Initial declared contribution difference:
+20000 EUR in favor of Partner.
+
+Initial contributions are pending documentary reconciliation.
+Do not assume all declared contributions are property equity.
+
+## Expense allocation
+
+Mortgage interest and shared mortgage expenses:
+- Kevin: 50%.
+- Partner: 50%.
+
+Default shared expenses:
+- Community: 50/50.
+- IBI: 50/50.
+- Home insurance: 50/50.
+- Utilities: 50/50.
+- Maintenance: 50/50.
+
+Allocation rules must be configurable by category and effective date.
+
+## Capital equalization
+
+Business objective:
+Kevin contributes additional capital until both owners' recognized capital contributions are equal.
+
+Initial provisional difference:
+20000 EUR in favor of Partner.
+
+Only eligible capital contributions can reduce this difference.
+
+Eligible:
+- Mortgage principal actually funded by an owner.
+- Extraordinary mortgage principal repayments.
+- Other capital contributions explicitly approved for inclusion.
+
+Not eligible:
+- Mortgage interest.
+- Taxes.
+- Community fees.
+- Utilities.
+- Insurance.
+- Ordinary maintenance.
+
+Do not infer the actual funding owner from the joint bank account.
+Funding attribution must be explicitly recorded.
+
+## Important unresolved policy
+
+The exact additional contribution mechanism must be approved before implementation.
+
+Support configurable policies:
+- Additional fixed monthly capital contribution.
+- Additional percentage of monthly principal.
+- Manual contribution amounts.
+- Calculated contribution required to reach a target date.
+
+Never assume an automatic 100% or 50% allocation without explicit approval.
+
+## Accounting
+
+Use an auditable double-entry ledger or an equivalent immutable journal model.
+
+Every posted transaction must balance.
+
+Use Decimal values with explicit currency precision.
+
+Never use floating-point arithmetic for monetary values.
+
+All calculations must be deterministic and independently testable.

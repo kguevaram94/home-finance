@@ -1,0 +1,67 @@
+
+---
+description: Global development rules for Home Finance
+alwaysApply: true
+---
+
+# Home Finance - Project Constitution
+
+## Product
+Home Finance is a private household financial management application for two property co-owners.
+
+It tracks:
+- Joint bank account movements.
+- Individual financial contributions.
+- Shared household expenses.
+- Mortgage payments and principal amortization.
+- Extraordinary repayments.
+- Individual capital contributions.
+- Financial equalization between owners.
+- Documents and financial reports.
+
+## Development principles
+
+1. Follow Spec-Driven Development.
+2. Read the relevant specifications before implementing.
+3. Never implement undocumented business rules.
+4. Never invent financial data.
+5. Never silently change an approved specification.
+6. Every feature must include automated tests.
+7. Keep business logic independent from UI components.
+8. Prefer small, maintainable modules.
+9. Use TypeScript strict mode.
+10. Use Decimal arithmetic for all monetary calculations.
+
+## Financial integrity
+
+- Never use JavaScript floating-point arithmetic for money.
+- Never delete reconciled financial transactions.
+- Corrections must be auditable.
+- Every financial transaction must have an explicit classification.
+- Expenses and capital contributions must remain separate.
+- Transfers between accounts must not create artificial income or expenses.
+- Historical allocation rules must never be retroactively overwritten.
+- Every balance must be reproducible from its underlying ledger entries.
+
+## Development workflow
+
+For every feature:
+
+1. Read its specification.
+2. Identify missing or ambiguous requirements.
+3. Propose an implementation plan.
+4. Create an explicit task checklist.
+5. Wait for approval before implementing.
+6. Implement one task at a time.
+7. Run relevant automated tests.
+8. Verify acceptance criteria.
+9. Update documentation.
+
+## Prohibited actions
+
+- Do not modify financial rules without approval.
+- Do not remove tests to make an implementation pass.
+- Do not hardcode real financial balances in UI components.
+- Do not expose secrets or credentials.
+- Do not commit personal banking documents or real bank exports.
+- Do not deploy unverified database migrations.

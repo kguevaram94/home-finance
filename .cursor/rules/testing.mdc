@@ -1,0 +1,42 @@
+
+---
+description: Testing requirements
+alwaysApply: true
+---
+
+# Testing Policy
+
+Every feature must have:
+
+1. Unit tests.
+2. Integration tests when database operations are involved.
+3. API tests where applicable.
+4. Acceptance tests for documented scenarios.
+
+## Financial tests
+
+Test at minimum:
+
+- Decimal precision.
+- Rounding rules.
+- Expense allocation.
+- Mortgage amortization.
+- Extraordinary repayments.
+- Capital equalization.
+- Transfers between accounts.
+- Duplicate bank imports.
+- Transaction reversals.
+- Historical allocation rules.
+
+## Required quality checks
+
+Before marking a task complete:
+
+- TypeScript compilation must pass.
+- ESLint must pass.
+- Relevant Jest or Vitest tests must pass.
+- Prisma schema validation must pass.
+- No unresolved acceptance criteria.
+- No unexplained changes to financial calculations.
+
+Never claim a feature is complete without test evidence.

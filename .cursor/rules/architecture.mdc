@@ -1,0 +1,64 @@
+
+---
+description: Home Finance architecture conventions
+alwaysApply: true
+---
+
+# Architecture
+
+## Technology stack
+
+- Next.js with App Router.
+- TypeScript strict mode.
+- PostgreSQL.
+- Prisma ORM.
+- Tailwind CSS.
+- shadcn/ui.
+- Recharts.
+- Zod.
+- Docker Compose.
+
+## Architecture principles
+
+Use a modular monolith.
+
+Separate the application into:
+
+- Domain: business entities and financial rules.
+- Application: use cases and orchestration.
+- Infrastructure: database, imports, storage.
+- Presentation: pages, components and forms.
+
+Business calculations must not live inside React components.
+
+## Database
+
+- PostgreSQL is the source of truth.
+- Use Decimal for monetary values.
+- Use UUID primary keys.
+- Include createdAt and updatedAt.
+- Use explicit foreign keys.
+- Use database transactions for financial operations.
+- Preserve audit history.
+- Implement migrations incrementally.
+
+## API
+
+- Validate every input with Zod.
+- Authenticate every private endpoint.
+- Authorize access by user and resource.
+- Return consistent error structures.
+- Never trust financial totals received from the client.
+
+## Deployment
+
+- Docker Compose.
+- Persistent PostgreSQL volume.
+- Persistent document storage.
+- Health checks.
+- Restart policies.
+- Backup and restore procedures.
+
+Do not expose PostgreSQL publicly.
+
+The application should be accessible privately through Tailscale.

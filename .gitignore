@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build / Next.js
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# Env and secrets
+.env
+.env.*
+!.env.example
+
+# Prisma
+prisma/*.db
+prisma/*.db-journal
+
+# Test / coverage
+coverage/
+.nyc_output/
+
+# Logs and OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Docker / local volumes
+docker/data/
+storage/documents/*
+!storage/documents/.gitkeep
+
+# Personal banking artifacts (never commit)
+**/bank-exports/
+**/personal-documents/
+**/*statement*.csv
+**/*extracto*.csv
+
+# Agent / tooling
+.turbo/
+.vercel/
