@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import {
   CapitalReviewStatus,
+  EvidenceType,
   OwnerCode,
   PrismaClient,
 } from "@prisma/client";
@@ -145,6 +146,14 @@ describe.runIf(Boolean(databaseUrl))(
         },
       });
       expect(draft).toBeTruthy();
+
+      await prisma!.capitalConcept.update({
+        where: { id: draft!.id },
+        data: {
+          evidenceType: EvidenceType.DOCUMENT,
+          documentReference: "SMOKE-MORTGAGE-PRINCIPAL-1",
+        },
+      });
 
       await executeCapitalTransition({
         conceptId: draft!.id,
