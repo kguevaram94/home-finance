@@ -2,7 +2,9 @@
 
 Missing or ambiguous requirements that block or constrain implementation. Do not invent answers in code.
 
-Domain analysis also lists clarifications in [specs/01-domain/unresolved-decisions.md](../specs/01-domain/unresolved-decisions.md), [specs/01-domain/equalization.md](../specs/01-domain/equalization.md), [specs/01-domain/capital-attribution.md](../specs/01-domain/capital-attribution.md), and [specs/01-domain/rounding-policy-workshop.md](../specs/01-domain/rounding-policy-workshop.md).
+**MVP business-rule gaps were closed on 2026-12-25** under [decisions/2026-12-25-mvp-defaults-delegation.md](decisions/2026-12-25-mvp-defaults-delegation.md). Authoritative MVP requirements: [specs/00-product/mvp/spec.md](../specs/00-product/mvp/spec.md).
+
+Domain analysis: [specs/01-domain/unresolved-decisions.md](../specs/01-domain/unresolved-decisions.md), [specs/01-domain/equalization.md](../specs/01-domain/equalization.md), [specs/01-domain/capital-attribution.md](../specs/01-domain/capital-attribution.md).
 
 ## Resolved on 2026-12-25
 
@@ -38,72 +40,32 @@ Domain analysis also lists clarifications in [specs/01-domain/unresolved-decisio
 | T-00 | **APROBADA POR AMBOS PROPIETARIOS.** Creation of a capital concept. Every new capital concept is born in `DRAFT`. At creation, its nature is identified as initial capital or later contribution, and the attributed owner is identified. Creation is recorded in history and does not generate accounting recognition or a journal entry. The concept must follow the applicable rules of Q-02.P1 through Q-02.P6. Eight Q-02.P7 fields: origin — none, the concept does not yet exist; destination — `DRAFT`; conditions — a new capital concept is created and nature and attributed owner are identified; action — creation of the concept; authorized actor — this approval does not name a creating role beyond identifying the attributed owner, and Q-15 remains open; required evidence and approvals — creation does not require recognition approvals; history and versions — creation is recorded in history; accounting recognition — creation does not generate accounting recognition or a journal entry. This decision does not assign `DRAFT` to any currently identified initial concept, did not approve T-01 through T-58 at that date (approved 2026-12-25), does not modify Q-02.P1 through Q-02.P7 or Q-11, and does not close Q-02. No application code, Prisma model, migration, or interface is implied. |
 | T-59 | **APROBADA POR AMBOS PROPIETARIOS.** Permanence in `PENDING_APPROVAL`. T-59 is a permanence rule, not a transition between distinct states. When neither owner has approved and no partial approval exists, the concept remains in `PENDING_APPROVAL`. Mere passage of time does not cause a status transition, create a new version, or generate a journal entry. Later approvals and rejections require explicit and audited actions. Eight Q-02.P7 fields: origin — `PENDING_APPROVAL`; destination — `PENDING_APPROVAL`; conditions — neither owner has approved and no partial approval exists; action — no status-changing action; mere passage of time does not cause a transition; authorized actor — permanence requires no actor; later approvals and rejections require explicit audited actions via approved transitions T-17, T-18, T-25, and T-26; required evidence and approvals — permanence requires no new evidence or approval; history and versions — mere passage of time does not create a new version; accounting recognition — mere passage of time does not generate a journal entry. This decision did not approve T-01 through T-58 at that date (approved 2026-12-25), does not assign a review status to any currently identified initial concept, does not modify Q-02.P1 through Q-02.P7 or Q-11, and does not close Q-02. No application code, Prisma model, migration, or interface is implied. |
 
-These approvals do not decide the remaining questions below. Closing Q-11 does not decide those remaining questions. Approval of Q-02.P1, Q-02.P2, Q-02.P3, Q-02.P4, Q-02.P5, Q-02.P6, Q-02.P7, T-00, and T-59 does not close Q-02. T-01 through T-58 are approved (Kevin and Beatriz, 2026-12-25); the transition graph is documented in specs/01-domain/capital-concept-transition-graph.md.
+## Resolved on 2026-12-25 (Kevin delegation — approved defaults)
 
-## Blockers for capital and equalization
+T-01 through T-58 are approved by both owners; see [capital-concept-transition-graph.md](../specs/01-domain/capital-concept-transition-graph.md).
 
-| ID | Question | Why it matters |
-|----|----------|----------------|
-| Q-02 | What documentary evidence and approval are required to post approved initial eligible capital as recognized capital? | Amounts, composition, and eligibility are confirmed. Q-02.P1, Q-02.P2, Q-02.P3, Q-02.P4, Q-02.P5, Q-02.P6, Q-02.P7, T-00, and T-59 are approved. Q-02 remains open. Still pending: application to each currently identified initial concept; application of the approved transition graph to each currently identified initial concept. Q-02.P7 requires that graph, with each transition defined, justified, audited, and documented with the eight required fields. It does not itself approve the candidate transitions (now approved as T-01 through T-58 on 2026-12-25). T-00 records creation of a new capital concept in `DRAFT` without accounting recognition. T-59 records permanence in `PENDING_APPROVAL` when neither owner has approved and no partial approval exists. T-01 through T-58 are approved (Kevin and Beatriz, 2026-12-25); the transition graph is documented in specs/01-domain/capital-concept-transition-graph.md. The candidate table is recorded in [decision-workshop.md](../specs/01-domain/decision-workshop.md). Q-02.P6 applies Q-02.P1 through Q-02.P5 also to later, non-initial capital contributions and does not close those remaining questions. The currently identified amounts are not posted. Dual approval does not by itself generate a recognition entry. Documentary acceptance does not by itself generate a recognition entry. Approval of a later contribution does not by itself generate a recognition entry. Creation of a new capital concept does not generate a recognition entry. Mere passage of time does not generate a recognition entry. A `REJECTED` concept cannot generate any journal entry. Different initial-capital concepts are not grouped into a single recognition entry. No currently identified initial concept that has not yet been reviewed is assigned a review status. T-00 does not assign `DRAFT` to those already identified initial concepts. |
-| Q-04 | Does equalization target equality of recognized capital only, or also reflect legal ownership percentage? | Legal ownership share is unspecified and must not be invented. The 200.00 EUR policy does not decide legal shares. |
-| EQ-3 | How does explicit cash funding of monthly principal map onto the approved attribution of `P`? | Joint-account payment does not identify the capital funder. Prevents double-counting. |
-| EQ-5 | How are new Beatriz contributions or Beatriz-funded principal treated while equalization is active? | Not decided by the 200.00 EUR approval. |
-| EQ-6 | May Beatriz capital still be recognized while Kevin catch-up is active? | Workflow. |
-| EQ-7 | May policy suggestions post automatically, or always require manual confirmation? | Control / audit. Proposed default: manual confirmation. |
-| Extraordinary repayments | How do extraordinary repayments interact with the monthly 200.00 EUR difference? | They follow existing funding and attribution rules and are not automatically part of the monthly difference. A specific interaction rule is not approved. |
-| Future equalization policy changes | May the 200.00 EUR difference later change? | Historical rules must not be overwritten. |
+See [specs/01-domain/unresolved-decisions.md](../specs/01-domain/unresolved-decisions.md) §0b for the full ID table. Closed IDs include: **Q-04**, **EQ-3**, **EQ-5**, **EQ-6**, **EQ-7**, extraordinary repayments interaction, future **EqualizationPolicy** versioning, **CA-1**, **CA-2**, **CA-3**, **Q-05**–**Q-10**, **Q-12**, **Q-14**–**Q-21**, **Q-23**–**Q-28**, **EQ-M1**, **Q-22** (ADR-0010 accepted), **Q-07**.
 
-## Banking, funding, and recognition
+## Remaining blockers (do not invent in code)
+
+### Capital workflow
 
 | ID | Question | Why it matters |
 |----|----------|----------------|
-| Q-05 | Which bank(s) and CSV/export formats must be supported first? | Import parser design and duplicate detection keys. |
-| Q-06 | Is there exactly one joint account in MVP, or also personal accounts? | Ledger and transfer model. |
-| Q-07 | How is the funding owner recorded when the joint account pays a mortgage installment, and how are prior personal→joint transfers linked to avoid double-counting capital? | Attribution must be explicit (ADR-0006). |
-| Q-08 | What is the duplicate-detection key for imports (date+amount+reference, bank id, hash)? | Prevents double posting. |
-| CA-1 | Default funding mode for new joint outflows: `unattributed` or `joint_pool`? | UX and posting gates. |
-| CA-2 | Does owner-funded mortgage principal auto-recognize as CapitalContribution on post? | Capital lifecycle automation. |
-| Q-22 | Which capital recognition timing model is approved: CR-A application, CR-B contribution-in, or CR-C linked funding trail? | Prevents recognizing the same euro twice. See ADR-0010. |
-| Q-23 | Is a funding trail required before capital credit for owner-funded principal paid from the joint account? | Cash evidence vs declaration-only attribution. |
-| Q-25 | What income classification catalog is required, and when may an inflow be reclassified as capital? | Inflows must not default to capital. |
-| Q-27 | How are mortgage or expense payments made outside the joint account recorded if personal accounts are out of MVP scope? | Direct owner funding still needs evidence. |
+| Q-02 (operational) | Apply approved workflow and transition graph to each initial concept | Rules and **T-01–T-58** approved; evidence, dual approval, explicit `POSTED` (e.g. **T-41**) per concept. Amounts not auto-posted. |
 
-## Mortgage, expenses, money, equity
+### Runtime configuration (not design questions)
 
-| ID | Question | Why it matters |
-|----|----------|----------------|
-| Q-09 | Mortgage payment schedule details: payment day, first installment date, French amortization confirmation, day-count, fees, and the actual monthly installment amount? | Amortization engine inputs incomplete beyond rate/term/principal. Do not invent the installment. |
-| Q-10 | Exact list of “shared mortgage expenses” beyond interest? | Allocation categories. |
-| Q-12 | Can allocation rules differ by owner pair over time only, or also by property/account? | Rule engine scope (single property assumed). |
-| Q-21 | Does MVP require an inter-owner expense settlement balance (“who owes whom”), distinct from capital equalization? | 50/50 allocation currently defines expense shares only. |
-| Q-26 | Which date drives allocation and as-of reports: booking date, value date, or an explicit override? | Historical reproducibility. |
-| Q-28 | When bank interest/principal differs from the schedule projection, which figure posts? | Bank evidence vs loan math. |
-| EQ-M1 | After extraordinary repayment, keep end date (lower payment) or keep payment (shorter term)? | Schedule regeneration. |
-| Q-16 | Property equity formula: purchase price, valuation, which costs included, as-of date semantics? | Reporting integrity. Approved initial eligible capital is not an approved equity formula. |
-| Q-20 | Multi-currency needed ever, or EUR-only permanently? | Money type design. |
-| Q-24 | Opening journal recipe: bank cash from statements, mortgage liability 252000.00, and whether the property asset is booked? | Opening balances must not be taken from confirmed contributions. |
+| Item | Source |
+|------|--------|
+| Joint bank opening balance | Real bank statement at go-live |
+| Bank CSV column mapping | First export from Kevin’s bank; adapt generic Spanish template |
+| Mortgage payment day, first installment date, monthly installment, fees | Bank contract / advice (Q-09 method approved; values not in repo) |
+| Owner emails | Environment variables at deploy (Q-13) |
+| Optional `legalSharePercent`, market valuation | Owners enter when available |
 
-## Identity, auth, and access
+## Recommended next steps
 
-| ID | Question | Why it matters |
-|----|----------|----------------|
-| Q-13 | Beatriz’s login identity. Display name confirmed as Beatriz. | User model and reports. |
-| Q-14 | Is Tailscale sufficient, or is app-level auth required (passkeys, OIDC, local users)? | ADR-0005. |
-| Q-15 | Are both owners equal admins, or is there an approval workflow for classifications/equalization? | Authorization model. |
-
-## Documents, operations, reports
-
-| ID | Question | Why it matters |
-|----|----------|----------------|
-| Q-17 | Document storage constraints on the NAS (path, max size, allowed MIME types, backup)? | Infrastructure design. |
-| Q-18 | Backup/restore RPO/RTO expectations for PostgreSQL and documents? | Deployment ADR follow-up. |
-| Q-19 | Required MVP reports (list and acceptance criteria)? | Reports feature scope. |
-
-## Recommended clarification order
-
-1. Remaining Q-02 questions and actual initial posting, EQ-3, Q-22, Q-23 (initial posting, funding, recognition timing). Q-02.P1, Q-02.P2, Q-02.P3, Q-02.P4, Q-02.P5, Q-02.P6, Q-02.P7, T-00, and T-59 are approved; Q-02 is not closed. Candidate review-status transitions T-01 through T-58 are approved (Kevin and Beatriz, 2026-12-25); the transition graph is documented in specs/01-domain/capital-concept-transition-graph.md.
-2. Q-05, Q-06, Q-07, CA-1, CA-2, Q-21, Q-25, Q-27 (banking / funding model)
-3. Q-09, EQ-M1, Q-28 (mortgage schedule). Q-11 is resolved and closed documentarily; rate convention remains Q-09.
-4. Q-04, Q-16, Q-24 (ownership, equity, openings)
-5. Q-14, Q-15 (auth)
-6. Remaining items before their feature implementation
+1. Merge MVP docs PR; begin [specs/00-product/mvp/tasks.md](../specs/00-product/mvp/tasks.md) **PR-T1**.
+2. Configure runtime values on NAS before first production import.
+3. Post initial capital concepts through the approved Q-02 workflow.

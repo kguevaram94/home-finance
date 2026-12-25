@@ -31,14 +31,27 @@ Status: **proposed** operational design for the approved target host.
 - Database port bound to internal Docker network only.
 - Health checks on app and database containers; restart policies enabled.
 
-## Backup and restore (proposed until Q-18 answered)
+## Backup and restore (approved Q-18, 2026-12-25)
 
-Minimum documentation to produce before go-live:
+| Target | Value |
+|--------|-------|
+| RPO | 24 hours |
+| RTO | 2 hours |
 
-1. PostgreSQL dump/restore procedure
-2. Document volume copy procedure
-3. Periodic verification that a restore works on a spare volume
-4. Explicit statement that real bank exports and credentials are excluded from git and handled only on the NAS
+Minimum before go-live:
+
+1. Automated daily `pg_dump` and `/data/documents` archive (see `scripts/backup-daily.sh` in PR-T5)
+2. Documented restore drill on a spare volume
+3. Real bank exports and credentials excluded from git; handled only on the NAS
+
+## Document storage (approved Q-17)
+
+| Constraint | Value |
+|------------|--------|
+| Path | `/data/documents` on NAS volume |
+| Checksum | SHA-256 per stored file |
+| Max size | 25 MB per file |
+| MIME allowlist | `application/pdf`, `image/jpeg`, `image/png`, `image/webp`, `text/csv` |
 
 ## Non-goals for this document
 

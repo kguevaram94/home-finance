@@ -1,6 +1,6 @@
 # Mortgage Calculations
 
-Status: **proposed / partially blocked** on Q-09, Q-28, and EQ-M1. Q-11.P9 residuals in 50/50 splits and Q-11.P10 HALF-UP as the general rounding mode are approved. Q-11 is resolved and closed documentarily. Closing Q-11 does not approve Q-09.
+Status: **approved method** for Q-09, Q-28, and EQ-M1 (2026-12-25 delegation). Payment day, first installment, actual monthly installment, and fees remain **runtime configuration** — do not invent. Q-11.P9/P10 approved; Q-11 closed documentarily.
 
 ---
 
@@ -27,24 +27,25 @@ Unknown and therefore not seeded:
 
 ---
 
-## 2. Open schedule parameters (Q-09)
+## 2. Schedule parameters (Q-09)
 
-| Parameter | Why needed | Status |
-|-----------|------------|--------|
-| Amortization method | French annuity vs other | **Proposed candidate:** French annuity — **needs confirmation** |
-| Payment day of month | Schedule dates | Unknown |
-| First installment date | May differ from start date | Unknown |
-| Interest day-count basis | Actual/actual vs 30/360 vs monthly rate/12 | **Proposed candidate:** monthly rate = annual/12 — **needs confirmation** |
-| Fees / insurance in installment | Bank amount vs pure interest+principal | Unknown |
-| Prepayment fee rules | Extraordinary repayments | Unknown |
+| Parameter | Status |
+|-----------|--------|
+| Amortization method | **Approved:** French annuity (constant installment) |
+| Interest convention | **Approved:** monthly rate = `annualRate / 12`; interest to cents with Q-11.P10 HALF-UP |
+| Payment day of month | **Runtime config** (unknown until bank contract) |
+| First installment date | **Runtime config** |
+| Monthly installment amount | **Runtime config** (never hardcode) |
+| Fees / insurance in installment | **Runtime config** |
+| Prepayment fee rules | Out of MVP unless bank data supplied |
 
-**Do not implement an authoritative amortization engine until Q-09 is approved.** Q-11.P9 residuals in 50/50 splits and Q-11.P10 HALF-UP are approved. Intermediate interest calculations keep exact Decimal arithmetic. Convert a Decimal interest result to cents with HALF-UP. Rate convention remains Q-09. Q-11 is resolved and closed documentarily. Closing Q-11 does not approve Q-09.
+Implement projection engine with approved math; treat bank-posted splits as authoritative when they differ (**Q-28**: bank actuals win).
 
 ---
 
-## 3. Candidate French amortization (pending confirmation)
+## 3. French amortization (approved projection formula)
 
-This section is a candidate formula, not a bank schedule.
+This section is the **projection** formula. Bank advice may differ; posted amounts follow bank actuals (Q-28).
 
 Monthly rate, if annual/12 is confirmed:
 

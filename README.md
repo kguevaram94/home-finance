@@ -6,11 +6,17 @@ This repository follows **Spec-Driven Development (SDD)**. Specifications are th
 
 ## Current status
 
-**Documentation and structure only.** Application business logic, database migrations, and runtime configuration are intentionally not implemented yet.
+**MVP specification approved (2026-12-25).** Remaining SDD business-rule gaps are closed under [docs/decisions/2026-12-25-mvp-defaults-delegation.md](docs/decisions/2026-12-25-mvp-defaults-delegation.md). Implementation starts with [specs/00-product/mvp/tasks.md](specs/00-product/mvp/tasks.md) **PR-T1** after the docs PR merges.
 
-Awaiting approval of the financial domain model and open requirements before implementation begins.
+Application code and migrations are not in this repository phase yet. Capital transition graph **T-01 through T-58** is approved; operational posting of initial concepts is not.
 
-Domain specs: [specs/01-domain/](specs/01-domain/). Unresolved decisions: [specs/01-domain/unresolved-decisions.md](specs/01-domain/unresolved-decisions.md).
+| MVP artifact | Path |
+|--------------|------|
+| Specification | [specs/00-product/mvp/spec.md](specs/00-product/mvp/spec.md) |
+| Plan | [specs/00-product/mvp/plan.md](specs/00-product/mvp/plan.md) |
+| Tasks | [specs/00-product/mvp/tasks.md](specs/00-product/mvp/tasks.md) |
+
+Domain specs: [specs/01-domain/](specs/01-domain/). Decision log: [specs/01-domain/unresolved-decisions.md](specs/01-domain/unresolved-decisions.md).
 
 ## Product summary
 
