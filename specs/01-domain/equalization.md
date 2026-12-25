@@ -1,6 +1,6 @@
 # Capital Equalization
 
-Status: **partially approved**
+Status: **approved** for MVP equalization policy and operational rules (EQ-3, EQ-4/Q-04, EQ-5, EQ-6, EQ-7, extraordinary repayments, future policy versioning on 2026-12-25); Q-02 transition graph T-01–T-58 still pending
 
 Revision: 2026-12-21. Initial eligible capital, the 200.00 EUR monthly net capital-difference policy, EQ-8 (applied differential limited by amortized principal and by the pending equalization balance), Q-11.P1 accounting priorities, Q-11.P2 joint determination of capital attributions, Q-11.P3 Decimal calculations with whole-cent official accounting, Q-11.P4 period traceability, Q-11.P5 last-cent inversion rule, Q-11.P6 alternating residual-cent assignment, Q-11.P7 resolution of equally close cent-pair ties, Q-11.P8 treatment of pending 0.01 EUR differentials, Q-11.P9 residuals in 50/50 splits, Q-11.P10 HALF-UP as the general rounding mode, Q-02.P1 documentary evidence and approval of initial capital, Q-02.P2 catalog of review statuses, Q-02.P3 procedure when approval is withheld or refused, Q-02.P4 granularity of recognition journal entries, Q-02.P5 acceptance criteria for supporting documents, Q-02.P6 application of those rules to later, non-initial capital contributions, Q-02.P7 principles of the transition graph, T-00 creation of a capital concept, and T-59 permanence in `PENDING_APPROVAL` are approved. Q-11 is resolved and closed documentarily. Q-02 remains open. Remaining operational, funding, and other edge-case questions stay open. Closing Q-11 does not resolve those external blockers. Q-02.P1, Q-02.P2, Q-02.P3, Q-02.P4, Q-02.P5, Q-02.P6, Q-02.P7, T-00, and T-59 do not mean the currently identified initial amounts are already posted. T-01 through T-58 remain PENDIENTE. Dual approval does not by itself generate a recognition entry. A `REJECTED` concept cannot generate any journal entry. Different initial-capital concepts are not grouped into a single recognition entry.
 
@@ -20,7 +20,7 @@ Equalization is its own layer. It is not a bank balance, not an expense settleme
 |------|------------|
 | Recognized capital (owner) | Sum of CapitalContributions in status `recognized` that are marked eligible, excluding reversed amounts |
 | Equalization gap / pending equalization balance | `recognized(Beatriz) − recognized(Kevin)` after initial recognition has posted |
-| Closing the gap | Increasing Kevin’s recognized eligible capital relative to Beatriz until gap = 0, unless Q-04 later changes the target |
+| Closing the gap | Increasing Kevin’s recognized eligible capital relative to Beatriz until gap = 0 (**EQ-4/Q-04:** equal **recognized eligible capital** only; legal share optional and separate) |
 | Monthly amortized capital `P` | Principal amortized in one ordinary monthly installment. Interest is never part of `P` |
 | Pending target differential `D_target` | Pending capital-difference target for the period, in favor of Kevin. Initially `200.00` EUR. Any unapplied remainder stays pending for later periods |
 | Applied differential `D_applied` | Capital difference actually applied in the period. `D_applied = min(D_target, P, G)`, where `G` is the pending equalization balance |
@@ -96,7 +96,7 @@ When `gap < 0`, Kevin is ahead. The current objective does not expect this, but 
 
 The pending equalization balance is recomputed every period from current recognized eligible capital. It is not a stored duration of 42 months.
 
-Joint-pool cash payments do not, by themselves, change the gap. Funding remains explicit (ADR-0006). The approved monthly formula attributes amortized capital; it does not infer who funded cash from the joint account. The cash-funding model itself remains pending.
+Joint-pool cash payments do not, by themselves, change the gap. Funding remains explicit (ADR-0006, CR-C). The approved monthly formula attributes amortized capital **P** (EQ-8); accounting recognition is backed by each owner’s **FundingTrail** (EQ-3), separate from 50/50 `joint_pool` expenses and interest.
 
 ---
 
@@ -249,27 +249,24 @@ Baseline estimate, assuming every ordinary month has `P ≥ D_target`, and assum
 
 If a month applies less than its pending target because `P` is smaller, the pending equalization balance decreases only by `D_applied`. The unapplied remainder stays pending, and the duration estimate is recomputed. The system must calculate the pending equalization balance in each period. It must not store 42 months as a fixed, immutable duration.
 
-### 4.7 What this policy does not decide
+### 4.7 Related rules approved 2026-12-25
 
-Approval of the 200.00 EUR target and of EQ-8 does **not** approve:
+| ID | Rule |
+|----|------|
+| **EQ-5 / EQ-6** | Beatriz may contribute during Kevin’s catch-up. New recognized Beatriz capital **increases `G` dynamically**. Monthly **`D_target` stays 200.00 EUR** until `G = 0`. |
+| **EQ-7** | Policy suggestions require **manual confirmation**; never auto-post. |
+| **Extraordinary repayments** | CR-C + Q-02.P6; adjust recognized capital; recompute `G` on `POSTED`; **not** part of ordinary monthly `D_applied`. |
+| **EQ-3** | Monthly attribution uses EQ-8 on `P`; recognition via **FundingTrail** (ADR-0010). |
+| **Q-04** | Target is equal **recognized eligible capital**; `legalSharePercent` optional metadata only. |
+| **Future policy** | Changes via versioned **`EqualizationPolicy`** records; no retroactive recalculation. |
 
-- remaining Q-02 questions and actual posting of initial recognition. Q-02.P1, Q-02.P2, Q-02.P3, Q-02.P4, Q-02.P5, Q-02.P6, Q-02.P7, T-00, and T-59 are approved and do not close Q-02; T-01 through T-58 remain PENDIENTE;
-- treatment of new Beatriz contributions during equalization (EQ-5 / EQ-6);
-- treatment of extraordinary repayments as part of the monthly difference (they follow existing funding and attribution rules; they are not automatically part of `D_applied`);
-- cash funding of capital from joint or personal accounts (Q-06, Q-07, Q-22, Q-23, Q-27);
-- legal ownership percentages (Q-04);
-- property-equity formula (Q-16);
-- future changes to the equalization policy.
-
-Q-11 rounding and cent rules are approved as Q-11.P1 through Q-11.P10, including HALF-UP as the general rounding mode. Q-11 is resolved and closed documentarily. That closure does not approve the remaining items in the list above.
-
-Policy suggestions still do not post cash or capital by themselves (EQ-7 remains open). Funding remains explicit.
+Still open: **Q-02** bilateral approval of **T-01 through T-58** and operational posting of initial concepts. Q-11 remains closed documentarily.
 
 ---
 
 ## 5. Policy catalog (future changes only)
 
-The approved MVP mechanism is the 200.00 EUR monthly net capital difference in section 4. The catalog below remains available for a later approved policy change. Future policy changes are not approved by this revision.
+The approved MVP mechanism is the 200.00 EUR monthly net capital difference in section 4. The catalog below remains available for later policies. **Approved 2026-12-25:** future changes use versioned, effective-dated `EqualizationPolicy` records with immutable history (apply forward only).
 
 Implementers must not hardcode 100% of principal, a silent 50/50 catch-up, or any unapproved formula.
 

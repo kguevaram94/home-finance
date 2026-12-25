@@ -1,52 +1,39 @@
 # ADR-0006: Explicit funding attribution
 
-- Status: **proposed**
+- Status: **accepted**
 - Date: 2026-12-21
-- Related open questions: Q-07, CA-1, CA-2, CA-3, Q-22, Q-23
+- Accepted: **2026-12-25** (CA-1, CA-2, Q-07, Q-23 defaults; see [Kevin delegation](../../decisions/2026-12-25-mvp-defaults-delegation.md))
+- Related: Q-07, CA-1, CA-2, CA-3, Q-22, Q-23
 - Related domain: [specs/01-domain/capital-attribution.md](../../../specs/01-domain/capital-attribution.md)
 
 ## Context
 
-The joint bank account is a shared cash pool. Treating every joint outflow as 50/50 (or any automatic) capital attribution would corrupt equalization and misrepresent individual contributions.
-
-Product rules require:
-
-- Bank balance ≠ individual financial contribution
-- Funding attribution must be explicit
-- Eligible capital includes owner-funded mortgage principal and extraordinary principal repayments only when actually funded by an owner
-- Expense allocation is not capital attribution
-- Legal ownership is unspecified and must not be inferred from funding or capital
+The joint bank account is a shared cash pool. Automatic 50/50 capital attribution would corrupt equalization and misrepresent contributions.
 
 ## Decision
 
 1. Model funding on `TransactionSplit` with:
    - `fundingMode`: `unattributed` | `joint_pool` | `owner` | `external`
    - `fundingOwnerId`: required iff `fundingMode = owner`
-   - optional `fundingTrailId` when a trail is consumed
-2. Never infer `fundingMode = owner` solely because the paying `BankAccount` is joint.
-3. Never auto-split capital 50/50 from joint payments.
-4. Expense `AllocationRule` percentages allocate **expense responsibility**, not capital and not ownership.
-5. Capital recognition for principal requires eligible treatment **and** explicit funding **and** the approved recognition rules. The approved monthly equalization formula attributes amortized capital; it does not infer the funder from a joint-account payment.
-6. `joint_pool` principal payments reduce mortgage liability without creating eligible capital.
-7. One split has at most one funding owner. Divided funding uses multiple splits.
-8. Cash posting may complete with unattributed principal. Capital recognition is a later gated event.
-
-### Defaults pending clarification
-
-- Default mode for new joint outflows: proposed `unattributed` until confirmed (CA-1).
-- Whether owner-funded installment principal auto-recognizes as `CapitalContribution` (CA-2).
-- How to link personal→joint transfers to later principal payments to avoid double counting (Q-07 / CA-3 / Q-23).
-- Capital recognition timing model CR-A / CR-B / CR-C (Q-22). Discussion proposal: CR-C linked trail. Not approved.
+   - optional `fundingTrailId` when a trail is opened or consumed (CR-C / ADR-0010)
+2. **Default** for new joint-account outflows: **`unattributed`** until manual classification (**CA-1**).
+3. Never infer `fundingMode = owner` solely because the paying account is joint.
+4. Never auto-split capital 50/50 from joint payments.
+5. Expense `AllocationRule` percentages allocate expense responsibility, not capital.
+6. Capital recognition requires eligible treatment, explicit owner funding, trail consumption (or dual-approved exception), and Q-02 posting rules.
+7. **`joint_pool`** principal reduces mortgage liability without eligible capital.
+8. One split → at most one funding owner; divided funding uses multiple splits.
+9. **CA-2:** Owner-funded installment principal may create a **`DRAFT`** capital concept only; **no automatic `POSTED`** on installment post.
+10. Personal→joint transfers link to later principal via **`FundingTrail`** (**Q-07 / Q-23 / CA-3**).
 
 ## Consequences
 
-- Classification UX must collect funding for capital-affecting splits
-- Reports can show mortgage paydown separately from capital progress
-- Equalization remains meaningful
-- Reconciliation of bank cash can proceed while capital attribution is still pending
+- Classification UX must collect funding for capital-affecting splits.
+- Reconciliation can complete while attribution is pending (`unattributed`).
+- Reports separate mortgage paydown from recognized capital progress.
 
 ## Alternatives considered
 
-- Infer funding from which owner logged in: rejected (not evidence of funding)
-- Always attribute joint payments 50/50 to capital: rejected by product rules
-- Only allow capital from personal accounts: overly strict for MVP; joint + explicit attribution is required
+- Infer funding from login user: rejected.
+- Always 50/50 capital from joint: rejected.
+- Personal accounts only: rejected for MVP joint-cash reality.

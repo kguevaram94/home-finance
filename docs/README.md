@@ -7,6 +7,7 @@
 | [architecture/decisions/](architecture/decisions/) | ADRs |
 | [open-questions.md](open-questions.md) | Missing requirements |
 | [risks.md](risks.md) | Initialization risk register |
+| [decisions/2026-12-25-mvp-defaults-delegation.md](decisions/2026-12-25-mvp-defaults-delegation.md) | Kevin delegation closing MVP decision gaps |
 
 Product vision and glossary live under [`specs/00-product/`](../specs/00-product/).  
 Financial domain model: [`specs/01-domain/`](../specs/01-domain/).  

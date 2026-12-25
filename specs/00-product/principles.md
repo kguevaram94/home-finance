@@ -29,7 +29,7 @@ Taken from product vision, financial domain rules, and project constitution.
 | Item | Value | Notes |
 |------|-------|-------|
 | Purchase price | 280000 EUR | Declared |
-| Valuation | 315000 EUR | Declared; equity formula TBD |
+| Valuation | 315000 EUR | Declared; optional market equity in reports (Q-16) |
 | Mortgage principal | 252000 EUR | Declared |
 | Interest | 2.05% fixed | Declared |
 | Term | 30 years / 360 months | Declared |
@@ -42,21 +42,25 @@ Taken from product vision, financial domain rules, and project constitution.
 | Other payments and expenses inside initials | 33107 EUR | Distinct from the 28000 EUR purchase-price cash; eligible initial capital for this approved schedule |
 | Monthly equalization difference | 200 EUR in favor of Kevin | Approved MVP policy; last period limited to remaining balance |
 
+## Approved on 2026-12-25 (MVP defaults delegation)
+
+See [mvp/spec.md](mvp/spec.md) and [docs/decisions/2026-12-25-mvp-defaults-delegation.md](../../docs/decisions/2026-12-25-mvp-defaults-delegation.md).
+
+1. **CR-C FundingTrail** capital recognition (ADR-0010 accepted); default `unattributed` funding (CA-1); no auto-`POSTED` on installment principal (CA-2).
+2. **Tailscale + Argon2id** app authentication (ADR-0005); equal admins with dual capital approval (Q-15); owner emails from env (Q-13).
+3. **Equalization** targets recognized eligible capital only (Q-04); Beatriz contributions during catch-up dynamically widen `G` (EQ-5/6); manual policy confirmations (EQ-7); versioned `EqualizationPolicy` for future changes.
+4. **Banking:** joint account MVP + `external_owner_payment`; CSV profiles; SHA-256 duplicate key; income catalog; booking date default.
+5. **Mortgage:** French amortization `annualRate/12` HALF-UP; bank actuals win; EQ-M1 default `REDUCE_TERM`; installment/payment day **runtime config**.
+6. **Equity report:** book/cost vs optional market equity (Q-16); EUR-only (Q-20); opening journal recipe (Q-24) from runtime bank balance.
+7. **Expense settlement view** separate from `G` (Q-21); four MVP reports (Q-19); document storage and backup targets (Q-17, Q-18).
+
 ## Proposed decisions (not approved for implementation)
 
-1. Use an auditable double-entry ledger (or equivalent immutable balanced journal) as the accounting core — see ADR-0003.
-2. Display and storage details for EUR money. Official accounting already records exclusively whole-cent amounts (approved Q-11.P3). HALF-UP is the approved general rounding mode (Q-11.P10).
-3. Application-level authentication in addition to Tailscale network isolation — see ADR-0005.
-4. Catalog of alternative equalization mechanisms remains available for a later approved policy change — [specs/01-domain/equalization.md](../01-domain/equalization.md) and ADR-0007. The MVP mechanism is already approved: 200 EUR monthly net capital difference in favor of Kevin, with EQ-8 limiting the applied differential by amortized principal and by the pending equalization balance. Future policy changes and funding remain open. Q-11 is resolved and closed documentarily.
-5. Exact property equity formula (valuation vs purchase price; treatment of costs; timing).
-6. Beatriz auth identity mapping (Q-13). Display name confirmed as Beatriz.
-7. Legal ownership share vs expense share vs capital share (may differ).
-8. Funding default for joint outflows; auto-recognize owner-funded principal; transfer↔principal linkage (ADR-0006).
-9. Seven-layer separation as a domain invariant (ADR-0009).
-10. Capital recognition timing: application, contribution-in, or linked funding trail (ADR-0010 / Q-22).
-11. Inter-owner expense settlement as a balance distinct from capital equalization (Q-21).
-12. Opening journal recipe for bank cash, mortgage liability, and property asset (Q-24).
-13. Monthly mortgage installment amount and schedule parameters (Q-09); do not invent.
+1. Use an auditable double-entry ledger (or equivalent immutable balanced journal) as the accounting core — see ADR-0003 (architecture direction; MVP implements journal behavior per Q-02.P4).
+2. Seven-layer separation as a domain invariant (ADR-0009).
+3. Catalog of alternative equalization mechanisms beyond the approved 200 EUR policy — [equalization.md](../01-domain/equalization.md) §5.
+4. **Q-02** explicit transition graph: **T-01 through T-58** remain `PENDIENTE` until bilateral approval.
+5. Monthly mortgage installment amount and payment calendar — **runtime configuration**; method approved, values not in repository.
 
 ## Explicit non-goals (for this initialization phase)
 

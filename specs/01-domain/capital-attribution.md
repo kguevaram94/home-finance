@@ -1,6 +1,6 @@
 # Capital Attribution
 
-Status: **proposed**, with approved initial eligibility recorded on 2026-12-21, EQ-8 approved on 2026-12-21, Q-02.P1 documentary evidence and dual approval of initial capital approved on 2026-12-21, Q-02.P2 catalog of review statuses approved on 2026-12-21, Q-02.P3 procedure when approval is withheld or refused approved on 2026-12-21, Q-02.P4 granularity of recognition journal entries approved on 2026-12-21, Q-02.P5 acceptance criteria for supporting documents approved on 2026-12-21, Q-02.P6 application of those rules to later, non-initial capital contributions, Q-02.P7 principles of the transition graph, T-00 creation of a capital concept, and T-59 permanence in `PENDING_APPROVAL` approved on 2026-12-21. Q-02 remains open. T-01 through T-58 remain PENDIENTE.
+Status: **approved** for funding and recognition timing (2026-12-25 delegation); initial eligibility on 2026-12-21; EQ-8 approved on 2026-12-21, Q-02.P1 documentary evidence and dual approval of initial capital approved on 2026-12-21, Q-02.P2 catalog of review statuses approved on 2026-12-21, Q-02.P3 procedure when approval is withheld or refused approved on 2026-12-21, Q-02.P4 granularity of recognition journal entries approved on 2026-12-21, Q-02.P5 acceptance criteria for supporting documents approved on 2026-12-21, Q-02.P6 application of those rules to later, non-initial capital contributions, Q-02.P7 principles of the transition graph, T-00 creation of a capital concept, and T-59 permanence in `PENDING_APPROVAL` approved on 2026-12-21. Q-02 remains open. T-01 through T-58 remain PENDIENTE.
 
 ---
 
@@ -50,7 +50,7 @@ Bank cash ──classify──► Split treatment ──fund──► Funding ow
 
 ### 3.2 Explicitness rules
 
-1. Proposed default for new joint-account outflows: `unattributed` until the user confirms (CA-1).
+1. **Approved (CA-1):** default for new joint-account outflows is `unattributed` until the user classifies (`joint_pool` or `owner`).
 2. The system never auto-sets owner funding to both owners at 50% because the account is joint.
 3. If principal `P` is funded by two owners, use two splits. One split has one funding owner.
 4. Login identity is not evidence of funding.
@@ -116,7 +116,7 @@ Sources of CapitalContribution:
 3. Owner-funded mortgage principal
 4. Owner-funded extraordinary repayments
 
-**CA-2 remains open:** owner-funded installment principal may auto-create a contribution draft, or may require a manual recognition step. Initial acquisition contributions remain gated on remaining Q-02 posting in all cases. Approved Q-02.P1 is recorded for initial-capital concepts. Approved Q-02.P6 applies Q-02.P1 through Q-02.P5 also to later, non-initial capital contributions and does not decide CA-2. Amounts, composition, and eligibility are already approved.
+**CA-2 approved (2026-12-25):** no automatic `POSTED` on installment post. Owner-funded installment principal may create a `DRAFT` capital concept (T-00 / Q-02.P6); recognition requires the Q-02 approval and posting workflow (including T-41 when approved). Initial acquisition contributions remain gated on remaining Q-02 posting in all cases. Approved Q-02.P1 is recorded for initial-capital concepts. Approved Q-02.P6 applies Q-02.P1 through Q-02.P5 also to later, non-initial capital contributions and does not decide CA-2. Amounts, composition, and eligibility are already approved.
 
 Approved Q-02.P2 catalog of review statuses for initial-capital concepts:
 
@@ -226,7 +226,7 @@ T-59 is a permanence rule, not a transition between distinct states. T-59 eight 
 
 ## 6. Recognition timing models (Q-22)
 
-None of these models is approved.
+**Approved: CR-C (Linked trail)** on 2026-12-25. ADR-0010 **accepted**. CR-A and CR-B are rejected for MVP.
 
 ### CR-A — Application
 
@@ -244,19 +244,13 @@ Later principal payment reduces liability only.
 
 Risk: if principal is also credited, the same money is counted twice. CR-B therefore requires a rule that principal payment never re-recognizes already recognized inflow capital.
 
-### CR-C — Linked trail (proposed for discussion)
+### CR-C — Linked trail (**approved**)
 
-1. Owner funding opens or increases a FundingTrail. Cash increases. Capital is unchanged.
-2. An eligible use consumes trail remainder and recognizes capital once.
-3. Recognition amount cannot exceed remaining trail amount unless an approved exception is recorded.
+1. Owner funding opens or increases a `FundingTrail`. Cash increases. Capital is unchanged.
+2. An eligible use consumes trail remainder and recognizes capital once (Q-23 / Q-07 / CA-3).
+3. Recognition amount cannot exceed remaining trail unless a documented, dual-approved exception is recorded (Q-02.P1/P6).
 
 This model keeps bank cash, funding availability, and recognized capital as three balances.
-
-Until Q-22/Q-23 are answered, the domain requires:
-
-- Explicit funding owner on any capital-claimed principal split.
-- A documented posting recipe that recognizes each euro of capital once.
-- No implementation of automatic capital credit.
 
 ---
 
@@ -331,7 +325,7 @@ Kevin     = (P + D_applied) / 2
 Beatriz   = (P − D_applied) / 2
 ```
 
-`D_target` starts at 200.00 EUR. `G` is the pending equalization balance. Interest is excluded. Neither attribution is negative, and the sum equals `P`. An unapplied remainder stays pending for later periods. Funding of `P` remains a separate pending question. See [equalization.md](equalization.md).
+`D_target` starts at 200.00 EUR. `G` is the pending equalization balance. Interest is excluded. Neither attribution is negative, and the sum equals `P`. An unapplied remainder stays pending for later periods. Funding of `P` uses **CR-C**: EQ-8 attributes monthly `P`; accounting recognition is backed by each owner’s `FundingTrail` (EQ-3). See [equalization.md](equalization.md).
 
 ---
 
@@ -339,9 +333,5 @@ Beatriz   = (P − D_applied) / 2
 
 | ID | Question |
 |----|----------|
-| CA-1 | Default funding mode for new joint outflows: `unattributed` or `joint_pool`? |
-| CA-2 | Does owner-funded mortgage principal auto-recognize as CapitalContribution on post? |
-| CA-3 / Q-07 / Q-23 | How are personal→joint transfers linked to later principal payments to avoid double counting? |
-| CA-5 / Q-02 | Remaining documentary and posting questions after approved Q-02.P1, Q-02.P2, Q-02.P3, Q-02.P4, Q-02.P5, Q-02.P6, Q-02.P7, T-00, and T-59. Q-02 is not closed. Still pending: application to each currently identified initial concept; approval of the remaining explicit transition graph among the approved review statuses. Q-02.P7 requires that graph and does not itself approve the candidate transitions. T-00 and T-59 are approved. T-01 through T-58 remain PENDIENTE. The currently identified initial amounts are not posted. No currently identified initial concept that has not yet been reviewed is assigned a review status. T-00 does not assign `DRAFT` to those already identified initial concepts |
-| Q-22 | Which recognition timing model: CR-A, CR-B, or CR-C? |
-| Q-27 | How are owner payments made outside the joint account recorded when personal accounts are out of MVP scope? |
+| CA-5 / Q-02 | **T-01 through T-58** remain `PENDIENTE`; operational posting of each initial concept. See [decision-workshop.md](decision-workshop.md). |
+| Q-27 | **Resolved:** `external_owner_payment` / off-joint clearing with evidence (no personal ledger sync in MVP). |
