@@ -21,22 +21,30 @@ Initial purchase data:
 ## Owners
 
 Owner A: Kevin
-- Initial declared contribution: 23267 EUR.
+- Approved initial eligible capital: 26407 EUR.
+- Breakdown: Arras 20000 EUR; Tasación 707 EUR; Bróker hipotecario 3000 EUR; Inmobiliaria 2700 EUR.
 
-Owner B: Partner
-- Initial declared contribution: 43267 EUR.
+Owner B: Beatriz
+- Approved initial eligible capital: 34700 EUR.
+- Breakdown: Inmobiliaria 2700 EUR; G.N.R. 2500 EUR; Entrada no financiada 8000 EUR; ITP 19600 EUR; Seguros del primer año 1900 EUR.
 
-Initial declared contribution difference:
-20000 EUR in favor of Partner.
+Initial approved contribution difference:
+8293 EUR in favor of Beatriz.
 
-Initial contributions are pending documentary reconciliation.
-Do not assume all declared contributions are property equity.
+Combined approved initial eligible capital: 61107 EUR.
+Purchase-price cash inside those totals: 28000 EUR (Arras 20000 EUR + Entrada no financiada 8000 EUR).
+Other payments and expenses: 33107 EUR.
+
+Every listed concept is eligible initial capital. Keep traceability by owner and concept.
+These amounts are not property equity or legal ownership shares.
+Approved Q-02.P1: every initial-capital concept requires express approval by Kevin and Beatriz. Eligibility does not imply accounting recognition. No recognition journal entry is generated before documentary evidence or an identified exceptional declaration and both approvals. A declaration without documentary evidence must never be presented as documentary evidence. Traceability retains concept, amount, attributed owner, payment date, evidence type, document reference when present, declaration when applicable, review status, and identity and date of each approval.
+Journal posting of the currently identified initial amounts remains gated on remaining Q-02 completion. Q-02.P1, Q-02.P2, Q-02.P3, Q-02.P4, Q-02.P5, Q-02.P6, Q-02.P7, T-00, and T-59 do not mean those amounts are already posted. Approved Q-02.P2: allowed review statuses are `DRAFT`, `PENDING_EVIDENCE`, `PENDING_APPROVAL`, `PARTIALLY_APPROVED`, `REJECTED`, `APPROVED`, `POSTED`, and `SUPERSEDED`. `APPROVED` and `POSTED` are distinct. Approval by both owners does not automatically generate a recognition journal entry. `POSTED` is reached only when the corresponding recognition entry has been generated. Approved Q-02.P3: a `REJECTED` concept is blocked from accounting recognition and cannot generate any journal entry. Approved Q-02.P4: recognition uses one journal entry per initial-capital concept; different concepts are not grouped into a single recognition entry. Approved Q-02.P5: the supporting-document catalog is expanded and acceptance criteria are recorded; documentary acceptance does not replace express approval by both owners and does not automatically generate a recognition journal entry. Approved Q-02.P6: the rules of Q-02.P1 through Q-02.P5 also apply to later, non-initial capital contributions; later contributions keep their own classification and are never recorded as initial capital; each later contribution keeps its real date; extending these rules does not modify, recalculate, or reopen already identified initial-capital concepts. Approved Q-02.P7: the lifecycle of capital concepts must have an explicit, justified, and audited transition graph among the Q-02.P2 states; candidate transitions are not approved by that principle. Approved T-00: every new capital concept is born in `DRAFT`; creation does not generate accounting recognition or a journal entry; T-00 does not assign `DRAFT` to any currently identified initial concept. Approved T-59: if neither owner has approved and no partial approval exists, the concept remains in `PENDING_APPROVAL`; mere passage of time does not change status, create a new version, or generate a journal entry. Remaining candidate transitions T-01 through T-58 remain PENDIENTE. No currently identified initial concept that has not yet been reviewed is assigned a review status. Q-02 remains open.
 
 ## Expense allocation
 
 Mortgage interest and shared mortgage expenses:
 - Kevin: 50%.
-- Partner: 50%.
+- Beatriz: 50%.
 
 Default shared expenses:
 - Community: 50/50.
@@ -50,40 +58,350 @@ Allocation rules must be configurable by category and effective date.
 ## Capital equalization
 
 Business objective:
-Kevin contributes additional capital until both owners' recognized capital contributions are equal.
+Equalize accumulated recognized capital of both owners.
 
-Initial provisional difference:
-20000 EUR in favor of Partner.
+Approved starting difference:
+8293 EUR in favor of Beatriz.
 
 Only eligible capital contributions can reduce this difference.
 
 Eligible:
+- Every listed initial-contribution concept.
 - Mortgage principal actually funded by an owner.
 - Extraordinary mortgage principal repayments.
 - Other capital contributions explicitly approved for inclusion.
 
-Not eligible:
+Never eligible:
 - Mortgage interest.
+
+Ordinarily not eligible after acquisition:
 - Taxes.
 - Community fees.
 - Utilities.
 - Insurance.
 - Ordinary maintenance.
 
+The initial-schedule approval of ITP and first-year insurance does not change those ordinary rules.
+
 Do not infer the actual funding owner from the joint bank account.
 Funding attribution must be explicitly recorded.
 
-## Important unresolved policy
+## Approved MVP equalization policy
 
-The exact additional contribution mechanism must be approved before implementation.
+Monthly net capital-contribution difference: 200 EUR in favor of Kevin.
+The ordinary pending target is that Kevin’s capital attribution exceeds Beatriz’s by a net 200 EUR.
+This is not Kevin +200 EUR and Beatriz −200 EUR.
 
-Support configurable policies:
-- Additional fixed monthly capital contribution.
-- Additional percentage of monthly principal.
-- Manual contribution amounts.
-- Calculated contribution required to reach a target date.
+`D_target` starts at 200 EUR. If `P` is monthly amortized capital:
+- `D_applied = min(D_target, P)`
+- `D_applied` also never exceeds the pending equalization balance
+- Kevin: `(P + D_applied) / 2`
+- Beatriz: `(P − D_applied) / 2`
+
+Interest is excluded. The total installment is unchanged.
+The last period is limited to the remaining equalization balance.
+An unapplied remainder stays pending for later periods.
+Recalculate that balance each period. Do not store 42 months as a fixed duration.
+Never post a negative capital attribution.
 
 Never assume an automatic 100% or 50% allocation without explicit approval.
+Future policy changes remain unapproved.
+
+## Approved Q-11.P1 accounting priorities
+
+APROBADA POR AMBOS PROPIETARIOS. When equalization rounding conflicts arise, apply this order:
+
+1. Conserve amortized principal `P` exactly.
+2. Avoid negative capital attributions.
+3. Prevent the posted differential from inverting or exceeding the pending equalization balance `G`.
+4. Approach the target differential as closely as possible, accepting a 0.01 EUR deviation only when mathematically inevitable.
+
+This does not modify EQ-8 or the 200.00 EUR monthly target. Residual assignment is approved separately as Q-11.P6. Equally close ties are approved separately as Q-11.P7. Pending 0.01 EUR differentials are approved separately as Q-11.P8. Residuals in 50/50 splits are approved separately as Q-11.P9. HALF-UP is approved separately as Q-11.P10.
+
+## Approved Q-11.P2 joint determination of capital attributions
+
+APROBADA POR AMBOS PROPIETARIOS. Independent rounding of Kevin’s and Beatriz’s capital attributions is discarded. The attributions must be determined jointly, guaranteeing that:
+
+- Both attributions are posted in whole cents.
+- The sum of both attributions equals amortized principal `P` exactly.
+- Any residual cent is resolved by an explicit allocation rule.
+
+This does not itself choose who receives the residual cent or decide fixed versus alternating assignment. It does not itself resolve equally close ties, close 0.01 EUR cases, or modify EQ-8 or the 200.00 EUR monthly target. Residual assignment is approved separately as Q-11.P6. Equally close ties are approved separately as Q-11.P7. Pending 0.01 EUR differentials are approved separately as Q-11.P8. Residuals in 50/50 splits are approved separately as Q-11.P9. HALF-UP is approved separately as Q-11.P10.
+
+## Approved Q-11.P3 Decimal calculation and whole-cent accounting
+
+APROBADA POR AMBOS PROPIETARIOS. Internal monetary calculations use exact Decimal arithmetic, avoiding errors from binary floating-point precision. Official accounting records exclusively whole-cent amounts. Fractional-cent postings are not allowed.
+
+This does not itself choose the general rounding mode, 0.01 EUR closings, 50/50 capital or expense residuals, or modify EQ-8 or the 200.00 EUR monthly target. Residual assignment is approved separately as Q-11.P6. Equally close ties are approved separately as Q-11.P7. Pending 0.01 EUR differentials are approved separately as Q-11.P8. Residuals in 50/50 splits are approved separately as Q-11.P9. HALF-UP is approved separately as Q-11.P10.
+
+## Approved Q-11.P4 period traceability
+
+APROBADA POR AMBOS PROPIETARIOS. Each equalization period retains `P`, `D_calculated`, `D_posted`, `kevin_allocation`, `beatriz_allocation`, `residual_recipient` when a residual cent exists, `rounding_adjustment`, and `rounding_policy_version`.
+
+This does not itself choose who receives the residual cent or decide fixed versus alternating assignment. It does not itself resolve ties or 0.01 EUR pending-differential cases, choose the general rounding mode, or modify EQ-8 or the 200.00 EUR monthly target. Approved Q-11.P6 uses `residual_recipient` to record who received the residual in each period. Equally close ties are approved separately as Q-11.P7. Pending 0.01 EUR differentials are approved separately as Q-11.P8. Residuals in 50/50 splits are approved separately as Q-11.P9. HALF-UP is approved separately as Q-11.P10.
+
+## Approved Q-11.P5 last-cent inversion rule
+
+APROBADA POR AMBOS PROPIETARIOS. If posting the last cent would invert equalization:
+
+- The close is not forced.
+- The cent is conserved as pending.
+- Negative capital attributions are not allowed.
+- The pending equalization differential is not exceeded.
+- The balance remains open until it can be resolved respecting the approved accounting priorities.
+
+This does not itself choose equally close ties, 0.01 EUR pending-differential cases as a class, 50/50 residuals, the general rounding mode, or modify EQ-8 or the 200.00 EUR monthly target. Equally close ties are approved separately as Q-11.P7. Pending 0.01 EUR differentials are approved separately as Q-11.P8. Residuals in 50/50 splits are approved separately as Q-11.P9. HALF-UP is approved separately as Q-11.P10.
+
+## Approved Q-11.P6 alternating residual-cent assignment
+
+APROBADA POR AMBOS PROPIETARIOS. Residual-cent assignment alternates between Kevin and Beatriz.
+
+1. First residual cent: Kevin.
+2. Second residual cent: Beatriz.
+3. Third residual cent: Kevin.
+4. Fourth residual cent: Beatriz.
+5. Continue alternating thereafter.
+
+The alternation advances only when a residual cent actually needs assignment. Periods without a residual cent do not alter the sequence. Use `residual_recipient` from Q-11.P4 to record who received the residual in each period. Maintain historical traceability. Kevin is the first recipient.
+
+This does not itself resolve equally close ties, 0.01 EUR pending-differential cases as a class, 50/50 capital or expense residuals, the general rounding mode, or modify EQ-8 or the 200.00 EUR monthly target. Equally close ties are approved separately as Q-11.P7. Pending 0.01 EUR differentials are approved separately as Q-11.P8. Residuals in 50/50 splits are approved separately as Q-11.P9. HALF-UP is approved separately as Q-11.P10. The Q-11.P9 sequences are independent of this equalization alternation.
+
+## Approved Q-11.P7 resolution of equally close cent-pair ties
+
+APROBADA POR AMBOS PROPIETARIOS. When two whole-cent attribution pairs are equally close to the calculated differential, the tie is resolved using the same alternating sequence of Q-11.P6.
+
+1. Kevin.
+2. Beatriz.
+3. Kevin.
+4. Beatriz.
+5. Continue alternating.
+
+Tie resolution and residual-cent assignment belong to the same accounting event. One residual consumes a single alternation turn. The sequence does not advance twice because the tie was resolved and the residual assigned. Periods without a residual do not consume or modify the turn. Kevin remains the first recipient.
+
+This does not itself close 0.01 EUR pending-differential cases as a class, decide 50/50 capital or expense residuals, choose the general rounding mode, or modify EQ-8 or the 200.00 EUR monthly target. Pending 0.01 EUR differentials are approved separately as Q-11.P8. Residuals in 50/50 splits are approved separately as Q-11.P9. HALF-UP is approved separately as Q-11.P10. The Q-11.P9 sequences are independent of this equalization alternation.
+
+## Approved Q-11.P8 treatment of pending 0.01 EUR differentials
+
+APROBADA POR AMBOS PROPIETARIOS. Treatment of pending 0.01 EUR differentials:
+
+1. If the pending cent can be assigned without inverting equalization, it will be assigned respecting the priorities of Q-11.P1 and the assignment rules of Q-11.P2–P7.
+2. If assigning the last cent would invert equalization, the close will not be forced. The cent will remain pending.
+3. If there is no later operation that allows resolving it, the 0.01 EUR balance will remain open, without artificial adjustments or tolerance closures.
+
+This does not itself decide 50/50 capital or expense residuals, choose the general rounding mode, or modify EQ-8 or the 200.00 EUR monthly target. Q-11.P1 through Q-11.P7 stay approved and unmodified. Residuals in 50/50 splits are approved separately as Q-11.P9. HALF-UP is approved separately as Q-11.P10.
+
+## Approved Q-11.P9 residuals in 50/50 splits
+
+APROBADA POR AMBOS PROPIETARIOS. Residuals in 50/50 splits use two independent alternating sequences.
+
+A. 50/50 capital splits:
+1. First residual cent: Kevin.
+2. Second: Beatriz.
+3. Third: Kevin.
+4. Continue alternating.
+5. Maintain an independent counter for this category.
+
+B. 50/50 expense splits:
+1. First residual cent: Kevin.
+2. Second: Beatriz.
+3. Third: Kevin.
+4. Continue alternating.
+5. Maintain an independent counter for this category.
+
+Common rules:
+- Each counter advances exclusively when a real residual exists.
+- Exact splits without a residual do not consume or modify the turn.
+- The capital and expense sequences are independent of each other.
+- Both sequences are independent of the equalization alternation defined in Q-11.P6 and Q-11.P7.
+- These rules are not used to modify EQ-8 or the 200.00 EUR monthly target.
+
+Q-11.P1 through Q-11.P8 stay approved and unmodified. HALF-UP is approved separately as Q-11.P10.
+
+## Approved Q-11.P10 HALF-UP as the general monetary rounding mode
+
+APROBADA POR AMBOS PROPIETARIOS. HALF-UP is the general mode for converting Decimal monetary results into two-decimal accountable amounts.
+
+- HALF-UP is the general monetary rounding mode.
+- It applies when converting Decimal results into accountable amounts expressed in cents.
+- Exact ties round away from zero.
+- Fractional-cent postings are not allowed.
+
+Exceptions and priorities:
+
+1. Equalization: Q-11.P1–P8 prevail over HALF-UP. Do not independently round Kevin’s and Beatriz’s capital attributions.
+2. 50/50 splits: Q-11.P9 prevails over HALF-UP for assigning residuals. Keep the two independent capital and expense sequences.
+3. Internal precision: keep exact Decimal arithmetic during intermediate calculations. Do not round prematurely.
+4. History: historical records are not recalculated automatically when HALF-UP is adopted. Keep their amounts and the rounding policy with which they were generated.
+5. Accounting: postings below one cent are not allowed.
+
+Q-11.P1 through Q-11.P9 stay approved and unmodified.
+Q-11 is resolved and closed documentarily. Closing Q-11 does not resolve Q-02, funding, capital recognition timing, Q-09, or other blockers external to Q-11.
+
+## Approved Q-02.P1 documentary evidence and approval of initial capital
+
+APROBADA POR AMBOS PROPIETARIOS. Procedure for accounting recognition of initial-capital concepts:
+
+1. Every concept requires express approval by Kevin and Beatriz. Eligibility does not imply accounting recognition. No recognition entry is generated before both approvals.
+2. Accepted documentary evidence includes, among others: invoices, bank transfers, receipts, deeds, bank supporting documents, and other valid documents that prove the payment.
+3. When no supporting document exists, the owner who made the payment may submit an express declaration. The concept must be clearly identified as lacking documentary evidence. The declaration must identify amount, date, concept, and attributed owner. It requires express approval by both owners. It must never be presented as if documentary evidence existed.
+4. Retain: concept and amount; attributed owner; payment date; evidence type; document reference when a document exists; declaration when it applies; review status; identity and date of each approval.
+5. The corresponding recognition entry may be generated only after evidence or the declaration is complete and both approvals are complete.
+
+This decision does not mean that the currently identified initial amounts are already posted. Confirmed amounts stay Kevin 26407.00 and Beatriz 34700.00. Q-11 stays unmodified. Q-02 remains open. No application code, Prisma model, migration, or interface is implied.
+
+## Approved Q-02.P2 catalog of review statuses
+
+APROBADA POR AMBOS PROPIETARIOS. Allowed review statuses for initial-capital concepts:
+
+- `DRAFT`: concept still incomplete.
+- `PENDING_EVIDENCE`: documentation or declaration missing.
+- `PENDING_APPROVAL`: evidence available, approvals missing.
+- `PARTIALLY_APPROVED`: one owner has approved and the other has not yet.
+- `REJECTED`: some owner has rejected the concept.
+- `APPROVED`: both owners have approved and recognition requirements are met.
+- `POSTED`: the accounting recognition entry has been generated.
+- `SUPERSEDED`: concept replaced by a corrected version, preserving history.
+
+Additional approved rules:
+
+1. `APPROVED` and `POSTED` are distinct states.
+2. Approval by both owners does not automatically generate an accounting journal entry.
+3. `POSTED` is reached only when the corresponding recognition entry has been generated.
+4. Later corrections must preserve history.
+5. Previous approvals, declarations, evidence, and decisions must never be silently overwritten.
+6. Substituted concepts must keep their traceability and a reference to the version that replaces them.
+
+This decision does not modify Q-02.P1. It does not mean that the currently identified initial amounts are already posted. Confirmed amounts stay Kevin 26407.00 and Beatriz 34700.00. Q-11 stays unmodified. Q-02 remains open. No application code, Prisma model, migration, or interface is implied.
+
+## Approved Q-02.P3 procedure when approval is withheld or refused
+
+APROBADA POR AMBOS PROPIETARIOS. Procedure when approval of an initial-capital concept is withheld or refused:
+
+1. If neither owner has yet approved the concept and no partial approval exists, the concept remains in `PENDING_APPROVAL`.
+2. When one owner approves and the other has not yet pronounced, the concept moves to `PARTIALLY_APPROVED`.
+3. If either owner rejects the concept, it moves to `REJECTED`.
+4. Every rejection must record the owner who performs it, the date, and the reason.
+5. A concept in `REJECTED` is blocked from accounting recognition. It cannot generate any journal entry.
+6. To reprocess a rejected concept, a new corrected version must be created.
+7. The new version must keep a reference to the previous concept and its complete history.
+8. The new version must again undergo the Q-02.P1 and Q-02.P2 procedure, including the express approval of both owners.
+9. Approvals, rejections, declarations, and evidence of previous versions are never overwritten and are never automatically transferred to the new version.
+
+This decision does not modify Q-02.P1 or Q-02.P2. It does not mean that the currently identified initial amounts are already posted. No currently identified initial concept that has not yet been reviewed is assigned a review status. Confirmed amounts stay Kevin 26407.00 and Beatriz 34700.00. Q-11 stays unmodified. Q-02 remains open. No application code, Prisma model, migration, or interface is implied.
+
+## Approved Q-02.P4 granularity of recognition journal entries
+
+APROBADA POR AMBOS PROPIETARIOS. One recognition journal entry per initial-capital concept:
+
+1. Each initial concept that satisfies Q-02.P1, Q-02.P2, and Q-02.P3 and obtains the express approval of both owners may generate its own recognition entry.
+2. Each entry must keep traceability to its origin concept, amount, attributed owner, evidence or declaration, and the corresponding approvals.
+3. Different concepts are not grouped into a single recognition entry.
+4. Correction or substitution of one concept does not silently modify other concepts or their entries.
+5. The history of corrections and the relationships between versions is preserved according to the already approved historical-immutability decisions.
+6. Approval of a concept does not automatically generate an entry. `APPROVED` and `POSTED` remain distinct.
+7. `POSTED` is reached only when the corresponding recognition entry exists.
+
+This decision does not modify Q-02.P1, Q-02.P2, or Q-02.P3. It does not mean that the currently identified initial amounts are already posted. No currently identified initial concept that has not yet been reviewed is assigned a review status. Confirmed amounts stay Kevin 26407.00 and Beatriz 34700.00. Q-11 stays unmodified. Q-02 remains open. No application code, Prisma model, migration, or interface is implied.
+
+## Approved Q-02.P5 acceptance criteria for supporting documents
+
+APROBADA POR AMBOS PROPIETARIOS. Acceptance criteria for documents that may prove initial-capital payments:
+
+1. The catalog of documents that may be used to prove payments of initial-capital concepts is expanded.
+2. In addition to the documents already contemplated in Q-02.P1, possible evidence includes: bank statements in which the charge is clearly identified; card-payment receipts; certificates issued by the payment beneficiary; signed contracts and documents that, together with the corresponding documentation, allow verification that the payment was made; and other verifiable documents that allow identification of the amount, date, concept, and payer.
+3. The document must allow reasonable verification that the payment was made.
+4. The document must allow identification of the amount, date, concept, and payer or owner to whom it is attributed.
+5. A document that only proves a payment obligation does not by itself prove that the payment was made.
+6. Incomplete, ambiguous, or contradictory documents require additional review.
+7. Documents not expressly listed may be accepted through review and approval by both owners.
+8. A screenshot, personal note, or unilateral statement that does not allow verification of the payment is not automatically considered sufficient documentary evidence.
+9. When no supporting documentation exists, only the Q-02.P1 exceptional declaration procedure may be used, without presenting that declaration as documentary evidence.
+10. Traceability retains the document reference, type, amount, date, concept, attributed payer, and review result.
+11. Documentary acceptance does not replace the express approval of both owners and does not automatically generate an accounting journal entry.
+
+This decision does not modify Q-02.P1, Q-02.P2, Q-02.P3, or Q-02.P4. It does not mean that the currently identified initial amounts are already posted. No currently identified initial concept that has not yet been reviewed is assigned a review status. Confirmed amounts stay Kevin 26407.00 and Beatriz 34700.00. Q-11 stays unmodified. Q-02 remains open. No application code, Prisma model, migration, or interface is implied.
+
+## Approved Q-02.P6 application to later, non-initial capital contributions
+
+APROBADA POR AMBOS PROPIETARIOS. The rules of Q-02.P1 through Q-02.P5 also apply to later, non-initial capital contributions, under these conditions:
+
+1. Later contributions are subject to the documentary criteria and the exceptional declaration procedure of Q-02.P1 and Q-02.P5.
+2. The review-status catalog and rules of Q-02.P2 apply.
+3. The withheld-or-refused procedure of Q-02.P3 applies, including the requirement of a new corrected version when a rejection exists.
+4. Recognition keeps the Q-02.P4 granularity: one recognition journal entry per later-contribution concept.
+5. Later contributions keep their own classification and are never recorded as initial capital.
+6. Each later contribution keeps its real date, without adapting it to earlier periods.
+7. Traceability, evidence, approvals, and versions of each later contribution are retained. Historical records are not modified retroactively.
+8. Extending these rules does not modify, recalculate, or reopen already identified initial-capital concepts.
+
+Approval of a later contribution does not automatically generate a recognition journal entry. `APPROVED` and `POSTED` remain distinct.
+
+This decision does not modify the content or meaning of Q-02.P1, Q-02.P2, Q-02.P3, Q-02.P4, or Q-02.P5. It expands their scope of application to later capital contributions. It does not mean that the currently identified initial amounts, or any later contribution, are already posted. No currently identified initial concept that has not yet been reviewed is assigned a review status. Confirmed amounts stay Kevin 26407.00 and Beatriz 34700.00. Q-11 stays unmodified. Q-02 remains open. No application code, Prisma model, migration, or interface is implied.
+
+## Approved Q-02.P7 principles of the transition graph
+
+APROBADA POR AMBOS PROPIETARIOS. The lifecycle of capital concepts must have an explicit transition graph among the Q-02.P2 states: `DRAFT`, `PENDING_EVIDENCE`, `PENDING_APPROVAL`, `PARTIALLY_APPROVED`, `REJECTED`, `APPROVED`, `POSTED`, and `SUPERSEDED`.
+
+Every transition must be defined, justified, and audited. Each transition must document origin state, destination state, necessary conditions, the action that causes the transition, the authorized actor, required evidence and approvals, effects on history and versions, and effects on accounting recognition.
+
+Mandatory constraints:
+
+- Implicit or automatic transitions that bypass the approved rules are not allowed.
+- No transition may generate a journal entry merely because the concept reaches `APPROVED`.
+- `POSTED` requires the existence of the corresponding recognition entry.
+- The Q-02.P3 rejection and corrected-new-version rules remain in force.
+- Historical immutability remains in force.
+- Previous approvals, evidence, and decisions are not overwritten.
+- Q-02.P1 through Q-02.P6 stay unmodified.
+- Approved Q-11 decisions stay unmodified.
+
+This decision does not approve the candidate transition table recorded in the decision workshop. Candidate transitions remain PENDIENTE until both owners approve them. This decision does not mean that the currently identified initial amounts, or any later contribution, are already posted. No currently identified initial concept that has not yet been reviewed is assigned a review status. Confirmed amounts stay Kevin 26407.00 and Beatriz 34700.00. Q-02 remains open. No application code, Prisma model, migration, or interface is implied.
+
+## Approved T-00 creation of a capital concept
+
+APROBADA POR AMBOS PROPIETARIOS. Every new capital concept is born in status `DRAFT`.
+
+1. At creation, the concept’s nature is identified as initial capital or later contribution.
+2. At creation, the owner to whom the concept is attributed is identified.
+3. Creation is recorded in history.
+4. Creation does not generate accounting recognition or a journal entry.
+5. After creation, the concept must follow the applicable rules of Q-02.P1 through Q-02.P6.
+
+Eight fields required by Q-02.P7:
+
+1. Origin state: none. The concept does not yet exist.
+2. Destination state: `DRAFT`.
+3. Necessary conditions: a new capital concept is created; nature and attributed owner are identified.
+4. Action: creation of the concept.
+5. Authorized actor: this approval does not name a creating role beyond identifying the attributed owner. Q-15 remains open. Creation is not approval by either owner.
+6. Required evidence and approvals: creation does not require recognition approvals. The concept must follow Q-02.P1 through Q-02.P6.
+7. History and versions: creation is recorded in history.
+8. Accounting recognition: creation does not generate accounting recognition or a journal entry.
+
+This decision does not assign `DRAFT` to any currently identified initial concept. It does not approve T-01 through T-58. It does not modify Q-02.P1 through Q-02.P7 or the approved Q-11 decisions. It does not mean that the currently identified initial amounts, or any later contribution, are already posted. Q-02 remains open. No application code, Prisma model, migration, or interface is implied.
+
+## Approved T-59 permanence in PENDING_APPROVAL
+
+APROBADA POR AMBOS PROPIETARIOS. T-59 is a permanence rule, not a transition between distinct states.
+
+1. When neither owner has approved and no partial approval exists, the concept remains in `PENDING_APPROVAL`.
+2. Mere passage of time does not cause a status transition.
+3. Mere passage of time does not create a new version.
+4. Mere passage of time does not generate an accounting journal entry.
+5. Later approvals and rejections require explicit and audited actions.
+
+Eight fields required by Q-02.P7:
+
+1. Origin state: `PENDING_APPROVAL`.
+2. Destination state: `PENDING_APPROVAL`.
+3. Necessary conditions: neither owner has approved and no partial approval exists.
+4. Action: no status-changing action. Mere passage of time does not cause a transition.
+5. Authorized actor: permanence requires no actor. Later approvals and rejections require explicit audited actions whose graph transitions remain pending.
+6. Required evidence and approvals: permanence requires no new evidence or approval.
+7. History and versions: mere passage of time does not create a new version.
+8. Accounting recognition: mere passage of time does not generate a journal entry.
+
+This decision does not approve T-01 through T-58. It does not assign a review status to any currently identified initial concept. It does not modify Q-02.P1 through Q-02.P7 or the approved Q-11 decisions. It does not mean that the currently identified initial amounts, or any later contribution, are already posted. Q-02 remains open. No application code, Prisma model, migration, or interface is implied.
 
 ## Accounting
 
@@ -94,5 +412,7 @@ Every posted transaction must balance.
 Use Decimal values with explicit currency precision.
 
 Never use floating-point arithmetic for monetary values.
+
+Approved Q-11.P3: internal monetary calculations use exact Decimal arithmetic. Official accounting records exclusively whole-cent amounts. Fractional-cent postings are not allowed. Approved Q-11.P10: HALF-UP is the general rounding mode. Q-11.P1–P8 prevail over HALF-UP for equalization attributions. Q-11.P9 prevails over HALF-UP for 50/50 residuals.
 
 All calculations must be deterministic and independently testable.

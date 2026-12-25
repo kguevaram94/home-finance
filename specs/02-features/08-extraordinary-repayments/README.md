@@ -12,6 +12,7 @@ Register unscheduled principal repayments, reduce outstanding mortgage principal
 - Extraordinary repayments are a product objective
 - Eligible capital when principal is actually funded by an owner
 - Funding attribution must be explicit
+- Extraordinary repayments follow existing funding and attribution rules; they are not automatically part of the monthly 200 EUR equalization difference
 
 ## Dependencies
 

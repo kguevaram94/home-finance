@@ -12,7 +12,7 @@ Access is private via Tailscale, but architecture rules still require authentica
 | Option | Summary | Trade-off |
 |--------|---------|-----------|
 | A | Tailscale network trust only; single shared app session | Simplest; weak per-user audit |
-| B | Local username/password or passkey for Kevin and Partner | Clear attribution; credential management on NAS |
+| B | Local username/password or passkey for Kevin and Beatriz | Clear attribution; credential management on NAS |
 | C | OIDC via a self-hosted IdP | Strongest; heaviest ops |
 
 **Recommendation (proposed, not approved):** Option B for MVP — two local users with passkeys or strong passwords, sessions server-side, all mutations attributed to a user id.

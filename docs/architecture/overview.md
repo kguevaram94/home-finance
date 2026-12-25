@@ -57,6 +57,9 @@ Not separate deployables; module boundaries inside the monolith:
 
 Each maps to a folder under `specs/02-features/`.
 
+Domain entities, seven financial layers, journals, capital, and equalization rules: [`specs/01-domain/`](../../specs/01-domain/).  
+Logical schema (no Prisma yet): [`specs/03-architecture/database-schema.md`](../../specs/03-architecture/database-schema.md).
+
 ## API principles
 
 - Validate inputs with Zod.

@@ -11,11 +11,11 @@ Identify which co-owner is acting and protect private endpoints.
 
 - Private remote access via Tailscale
 - Authenticate every private endpoint; authorize by user and resource
-- Two users: Kevin and Partner
+- Two users: Kevin and Beatriz
 
 ## Blockers
 
-- Q-13 Partner identity/display name
+- Q-13 Beatriz login identity
 - Q-14 Tailscale-only vs app-level auth
 - Q-15 Admin equality vs approval workflow
 - ADR-0005 not accepted

@@ -8,7 +8,9 @@ This repository follows **Spec-Driven Development (SDD)**. Specifications are th
 
 **Documentation and structure only.** Application business logic, database migrations, and runtime configuration are intentionally not implemented yet.
 
-Awaiting approval of open requirements before implementation begins.
+Awaiting approval of the financial domain model and open requirements before implementation begins.
+
+Domain specs: [specs/01-domain/](specs/01-domain/). Unresolved decisions: [specs/01-domain/unresolved-decisions.md](specs/01-domain/unresolved-decisions.md).
 
 ## Product summary
 
