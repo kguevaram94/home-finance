@@ -1,10 +1,11 @@
 import Link from "next/link";
 
 const links = [
-  { href: "/", label: "Inicio" },
+  { href: "/dashboard", label: "Panel" },
   { href: "/capital", label: "Capital" },
   { href: "/banking", label: "Banca" },
   { href: "/mortgage", label: "Hipoteca" },
+  { href: "/documents", label: "Documentos" },
 ] as const;
 
 export function AppNav({ current }: { current?: string }) {

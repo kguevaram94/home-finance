@@ -5,6 +5,7 @@ import { BankImportError } from "@/services/bank-import.service";
 import { ClassificationError } from "@/services/transaction-classification.service";
 import { FundingTrailError } from "@/services/funding-trail.service";
 import { MortgageServiceError } from "@/services/mortgage.service";
+import { DocumentServiceError } from "@/services/document.service";
 
 export function jsonError(
   status: number,
@@ -36,6 +37,9 @@ export function handleRouteError(error: unknown): NextResponse {
     return jsonError(400, error.message, { code: error.code });
   }
   if (error instanceof MortgageServiceError) {
+    return jsonError(400, error.message, { code: error.code });
+  }
+  if (error instanceof DocumentServiceError) {
     return jsonError(400, error.message, { code: error.code });
   }
   if (error instanceof Error) {

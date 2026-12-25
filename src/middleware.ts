@@ -2,7 +2,13 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { SESSION_COOKIE_NAME } from "@/lib/auth/constants";
 
-const PROTECTED_PAGE_PREFIXES = ["/capital", "/banking", "/mortgage"];
+const PROTECTED_PAGE_PREFIXES = [
+  "/capital",
+  "/banking",
+  "/mortgage",
+  "/dashboard",
+  "/documents",
+];
 
 const PUBLIC_API_PREFIXES = ["/api/auth/login"];
 
@@ -44,6 +50,8 @@ export const config = {
     "/capital/:path*",
     "/banking/:path*",
     "/mortgage/:path*",
+    "/dashboard/:path*",
+    "/documents/:path*",
     "/api/:path*",
   ],
 };
