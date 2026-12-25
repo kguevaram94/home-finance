@@ -262,3 +262,59 @@ export function projectMonthlyInterest(
   const raw = openingPrincipal.times(annualRate).div(12);
   return raw.toDecimalPlaces(2, Decimal.ROUND_HALF_UP);
 }
+
+export type FrenchScheduleLine = {
+  readonly periodIndex: number;
+  readonly openingPrincipal: Decimal;
+  readonly interestAmount: Decimal;
+  readonly principalAmount: Decimal;
+  readonly paymentAmount: Decimal;
+  readonly closingPrincipal: Decimal;
+};
+
+/** Full French amortization schedule (projection only; bank actuals win per Q-28). */
+export function projectFrenchAmortizationSchedule(input: {
+  readonly initialPrincipal: Decimal;
+  readonly annualRate: Decimal;
+  readonly termMonths: number;
+  readonly monthlyPayment?: Decimal;
+}): FrenchScheduleLine[] {
+  const { initialPrincipal, annualRate, termMonths } = input;
+  const payment =
+    input.monthlyPayment ??
+    projectFrenchMonthlyInstallment({
+      principal: initialPrincipal,
+      annualRate,
+      termMonths,
+    });
+
+  const lines: FrenchScheduleLine[] = [];
+  let opening = initialPrincipal;
+
+  for (let period = 1; period <= termMonths; period += 1) {
+    const interest = projectMonthlyInterest(opening, annualRate);
+    let principal = payment.minus(interest);
+    if (period === termMonths) {
+      principal = opening;
+    }
+    if (principal.gt(opening)) {
+      principal = opening;
+    }
+    const closing = opening.minus(principal);
+    lines.push({
+      periodIndex: period,
+      openingPrincipal: opening.toDecimalPlaces(2, Decimal.ROUND_HALF_UP),
+      interestAmount: interest,
+      principalAmount: principal.toDecimalPlaces(2, Decimal.ROUND_HALF_UP),
+      paymentAmount:
+        period === termMonths
+          ? opening.plus(interest).toDecimalPlaces(2, Decimal.ROUND_HALF_UP)
+          : payment,
+      closingPrincipal: closing.toDecimalPlaces(2, Decimal.ROUND_HALF_UP),
+    });
+    opening = closing;
+    if (opening.lte(0)) break;
+  }
+
+  return lines;
+}

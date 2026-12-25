@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { SESSION_COOKIE_NAME } from "@/lib/auth/constants";
 
-const PROTECTED_PAGE_PREFIXES = ["/capital"];
+const PROTECTED_PAGE_PREFIXES = ["/capital", "/banking", "/mortgage"];
 
 const PUBLIC_API_PREFIXES = ["/api/auth/login"];
 
@@ -40,5 +40,10 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/capital/:path*", "/api/:path*"],
+  matcher: [
+    "/capital/:path*",
+    "/banking/:path*",
+    "/mortgage/:path*",
+    "/api/:path*",
+  ],
 };
