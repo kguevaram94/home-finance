@@ -9,6 +9,24 @@ on:
 jobs:
   quality:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: homefinance
+          POSTGRES_PASSWORD: test_password
+          POSTGRES_DB: homefinance
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U homefinance -d homefinance"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql://homefinance:test_password@localhost:5432/homefinance
+
     steps:
       - uses: actions/checkout@v4
 
@@ -20,13 +38,22 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Prisma validate
+        run: npm run prisma:validate
+
+      - name: Prisma generate
+        run: npm run prisma:generate
+
+      - name: Apply database migrations
+        run: npm run db:migrate
+
       - name: Lint
         run: npm run lint
 
       - name: Typecheck
         run: npm run typecheck
 
-      - name: Unit tests
+      - name: Unit and integration tests
         run: npm run test:run
 
       - name: Build

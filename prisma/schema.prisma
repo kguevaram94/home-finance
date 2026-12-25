@@ -1,0 +1,782 @@
+// Home Finance — PostgreSQL schema (MVP PR-T2)
+// Money: @db.Decimal(14, 2) EUR. Rates: @db.Decimal(10, 6).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// --- Enums -------------------------------------------------------------------
+
+enum OwnerCode {
+  KEVIN
+  BEATRIZ
+}
+
+enum LedgerAccountType {
+  ASSET
+  LIABILITY
+  EQUITY
+  EXPENSE
+  INCOME
+  CONTROL
+}
+
+enum AccountScope {
+  LEDGER
+  BANK
+}
+
+enum BankAccountKind {
+  JOINT
+  PERSONAL
+  OTHER
+}
+
+enum CapitalReviewStatus {
+  DRAFT
+  PENDING_EVIDENCE
+  PENDING_APPROVAL
+  PARTIALLY_APPROVED
+  REJECTED
+  APPROVED
+  POSTED
+  SUPERSEDED
+}
+
+enum CapitalContributionKind {
+  INITIAL_DECLARED
+  MORTGAGE_PRINCIPAL
+  EXTRAORDINARY_PRINCIPAL
+  EXPLICIT_CAPITAL
+  OTHER_APPROVED
+}
+
+enum EvidenceType {
+  DOCUMENT
+  DECLARATION
+  NONE
+}
+
+enum FundingTrailStatus {
+  OPEN
+  CONSUMED
+  REVERSED
+}
+
+enum FundingMode {
+  UNATTRIBUTED
+  JOINT_POOL
+  OWNER
+  EXTERNAL
+}
+
+enum EqualizationPolicyType {
+  MONTHLY_NET_DIFFERENCE
+  FIXED_MONTHLY
+  PERCENT_OF_PRINCIPAL
+  MANUAL
+  TARGET_DATE
+}
+
+enum PolicyRecordStatus {
+  DRAFT
+  ACTIVE
+  SUPERSEDED
+}
+
+enum ResidualSequenceKind {
+  EQUALIZATION
+  CAPITAL_50_50
+  EXPENSE_50_50
+}
+
+enum MortgageLoanStatus {
+  ACTIVE
+  PAID_OFF
+  REFINANCED
+}
+
+enum AmortizationMethod {
+  FRENCH
+  OTHER
+}
+
+enum MortgageInstallmentStatus {
+  SCHEDULED
+  DUE
+  PAID
+  PARTIALLY_PAID
+  SKIPPED
+}
+
+enum ExtraordinaryRepaymentEffect {
+  REDUCE_TERM
+  REDUCE_INSTALLMENT
+}
+
+enum BankImportBatchStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  PARTIAL
+}
+
+enum BankImportRowStatus {
+  CREATED
+  DUPLICATE
+  SKIPPED
+  ERROR
+}
+
+enum BankTransactionDirection {
+  DEBIT
+  CREDIT
+}
+
+enum BankTransactionStatus {
+  DRAFT
+  IMPORTED
+  CLASSIFIED
+  POSTED
+  RECONCILED
+  REVERSED
+}
+
+enum CapitalCashState {
+  NONE
+  PENDING
+  RECOGNIZED
+  REVERSED
+}
+
+enum SplitTreatment {
+  EXPENSE
+  MORTGAGE_INTEREST
+  MORTGAGE_PRINCIPAL
+  OWNER_TRANSFER_IN
+  INCOME
+  EXTERNAL_OWNER_PAYMENT
+  TRANSFER
+  OTHER
+}
+
+enum JournalSourceType {
+  TRANSACTION_POST
+  TRANSACTION_REVERSAL
+  CAPITAL_RECOGNITION
+  CAPITAL_REVERSAL
+  EXTRAORDINARY_REPAYMENT
+  OPENING_BALANCE
+  MANUAL_ADJUSTMENT
+  FUNDING_TRAIL
+}
+
+// --- Identity & property -----------------------------------------------------
+
+model User {
+  id           String    @id @default(uuid()) @db.Uuid
+  code         OwnerCode @unique
+  displayName  String
+  email        String    @unique
+  passwordHash String?
+  createdAt    DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt    DateTime  @updatedAt @db.Timestamptz(6)
+
+  propertyMemberships     PropertyOwner[]
+  sessions                Session[]
+  capitalConcepts         CapitalConcept[]         @relation("CapitalAttributedUser")
+  capitalApprovals        CapitalConceptApproval[]
+  fundingTrails           FundingTrail[]
+  bankImportBatches       BankImportBatch[]
+  journalEntriesPosted    JournalEntry[]           @relation("JournalPostedBy")
+  documentsUploaded       Document[]
+  auditLogs               AuditLog[]
+  allocationRuleShares    AllocationRuleShare[]
+  bankTransactionsPosted  BankTransaction[]        @relation("BankTxnPostedBy")
+}
+
+model Session {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  tokenHash String   @unique
+  expiresAt DateTime @db.Timestamptz(6)
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Property {
+  id            String    @id @default(uuid()) @db.Uuid
+  slug          String    @unique
+  name          String
+  purchasePrice Decimal?  @db.Decimal(14, 2)
+  valuation     Decimal?  @db.Decimal(14, 2)
+  purchaseDate  DateTime? @db.Date
+  createdAt     DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt     DateTime  @updatedAt @db.Timestamptz(6)
+
+  owners                  PropertyOwner[]
+  accounts                Account[]
+  expenseCategories       ExpenseCategory[]
+  incomeCategories        IncomeCategory[]
+  allocationRules         AllocationRule[]
+  capitalConcepts         CapitalConcept[]
+  fundingTrails           FundingTrail[]
+  equalizationPolicies    EqualizationPolicy[]
+  residualSequenceStates  ResidualSequenceState[]
+  mortgageLoans           MortgageLoan[]
+  bankImportProfiles      BankImportProfile[]
+  bankImportBatches       BankImportBatch[]
+  bankTransactions        BankTransaction[]
+  journalEntries          JournalEntry[]
+  documents               Document[]
+  auditLogs               AuditLog[]
+}
+
+model PropertyOwner {
+  propertyId            String   @db.Uuid
+  userId                String   @db.Uuid
+  legalSharePercent     Decimal? @db.Decimal(5, 2)
+  legalShareEffectiveFrom DateTime? @db.Date
+  createdAt             DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt             DateTime @updatedAt @db.Timestamptz(6)
+
+  property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([propertyId, userId])
+}
+
+// --- Ledger & bank accounts --------------------------------------------------
+
+model Account {
+  id                String            @id @default(uuid()) @db.Uuid
+  propertyId        String            @db.Uuid
+  scope             AccountScope
+  code              String
+  name              String
+  ledgerAccountType LedgerAccountType?
+  bankAccountKind   BankAccountKind?
+  ibanFingerprint   String?
+  currency          String            @default("EUR") @db.Char(3)
+  ownerUserId       String?           @db.Uuid
+  mortgageLoanId    String?           @db.Uuid
+  expenseCategoryId String?           @db.Uuid
+  incomeCategoryId  String?           @db.Uuid
+  createdAt         DateTime          @default(now()) @db.Timestamptz(6)
+  updatedAt         DateTime          @updatedAt @db.Timestamptz(6)
+
+  property         Property          @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  mortgageLoan     MortgageLoan?     @relation(fields: [mortgageLoanId], references: [id])
+  expenseCategory  ExpenseCategory?  @relation(fields: [expenseCategoryId], references: [id])
+  incomeCategory   IncomeCategory?   @relation(fields: [incomeCategoryId], references: [id])
+  journalLines      JournalLine[]
+  bankTransactions  BankTransaction[]
+  bankImportBatches BankImportBatch[]
+
+  @@unique([propertyId, code])
+  @@index([propertyId, scope])
+}
+
+model JournalEntry {
+  id               String            @id @default(uuid()) @db.Uuid
+  propertyId       String            @db.Uuid
+  entryDate        DateTime          @db.Date
+  sourceType       JournalSourceType
+  sourceId         String?           @db.Uuid
+  reversesEntryId  String?           @db.Uuid
+  memo             String?
+  postedAt         DateTime          @db.Timestamptz(6)
+  postedByUserId   String            @db.Uuid
+  createdAt        DateTime          @default(now()) @db.Timestamptz(6)
+
+  property              Property         @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  postedBy              User             @relation("JournalPostedBy", fields: [postedByUserId], references: [id])
+  reversesEntry         JournalEntry?    @relation("JournalReversal", fields: [reversesEntryId], references: [id])
+  reversedBy            JournalEntry[]   @relation("JournalReversal")
+  lines                 JournalLine[]
+  capitalRecognitions   CapitalConcept[] @relation("CapitalRecognitionEntry")
+
+  @@index([propertyId, entryDate])
+  @@index([sourceType, sourceId])
+}
+
+model JournalLine {
+  id                  String  @id @default(uuid()) @db.Uuid
+  journalEntryId      String  @db.Uuid
+  accountId           String  @db.Uuid
+  debit               Decimal @default(0) @db.Decimal(14, 2)
+  credit              Decimal @default(0) @db.Decimal(14, 2)
+  bankTransactionSplitId String? @db.Uuid
+  capitalConceptId    String? @db.Uuid
+
+  journalEntry        JournalEntry         @relation(fields: [journalEntryId], references: [id], onDelete: Cascade)
+  account             Account              @relation(fields: [accountId], references: [id])
+  bankTransactionSplit BankTransactionSplit? @relation(fields: [bankTransactionSplitId], references: [id])
+  capitalConcept      CapitalConcept?      @relation(fields: [capitalConceptId], references: [id])
+
+  @@index([journalEntryId])
+  @@index([accountId])
+}
+
+// --- Capital -----------------------------------------------------------------
+
+model CapitalConcept {
+  id                        String                  @id @default(uuid()) @db.Uuid
+  propertyId                String                  @db.Uuid
+  attributedUserId          String                  @db.Uuid
+  conceptKey                String
+  label                     String
+  amount                    Decimal                 @db.Decimal(14, 2)
+  reviewStatus              CapitalReviewStatus     @default(DRAFT)
+  contributionKind          CapitalContributionKind @default(INITIAL_DECLARED)
+  isInitialCapital          Boolean                 @default(true)
+  version                   Int                     @default(1)
+  paymentDate               DateTime?               @db.Date
+  evidenceType              EvidenceType            @default(NONE)
+  documentReference         String?
+  declarationText           String?
+  rejectionReason           String?
+  rejectedByUserId          String?                 @db.Uuid
+  rejectedAt                DateTime?               @db.Timestamptz(6)
+  supersedesId              String?                 @unique @db.Uuid
+  recognitionJournalEntryId String?                 @unique @db.Uuid
+  fundingTrailId            String?                 @db.Uuid
+  notes                     String?
+  createdAt                 DateTime                @default(now()) @db.Timestamptz(6)
+  updatedAt                 DateTime                @updatedAt @db.Timestamptz(6)
+
+  property              Property                 @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  attributedUser        User                     @relation("CapitalAttributedUser", fields: [attributedUserId], references: [id])
+  supersedes              CapitalConcept?          @relation("CapitalVersion", fields: [supersedesId], references: [id])
+  supersededBy            CapitalConcept?          @relation("CapitalVersion")
+  recognitionJournalEntry JournalEntry?            @relation("CapitalRecognitionEntry", fields: [recognitionJournalEntryId], references: [id])
+  fundingTrail            FundingTrail?            @relation(fields: [fundingTrailId], references: [id])
+  approvals               CapitalConceptApproval[]
+  journalLines            JournalLine[]
+  fundingTrailAllocations FundingTrailAllocation[]
+
+  @@unique([propertyId, conceptKey, version])
+  @@index([propertyId, reviewStatus])
+  @@index([attributedUserId, reviewStatus])
+}
+
+model CapitalConceptApproval {
+  id               String   @id @default(uuid()) @db.Uuid
+  capitalConceptId String   @db.Uuid
+  approverUserId   String   @db.Uuid
+  approvedAt       DateTime @default(now()) @db.Timestamptz(6)
+  notes            String?
+
+  capitalConcept CapitalConcept @relation(fields: [capitalConceptId], references: [id], onDelete: Cascade)
+  approver       User           @relation(fields: [approverUserId], references: [id])
+
+  @@unique([capitalConceptId, approverUserId])
+}
+
+// --- Funding trail -----------------------------------------------------------
+
+model FundingTrail {
+  id                    String             @id @default(uuid()) @db.Uuid
+  propertyId            String             @db.Uuid
+  ownerUserId           String             @db.Uuid
+  sourceBankTransactionId String?          @db.Uuid
+  originalAmount        Decimal            @db.Decimal(14, 2)
+  remainingAmount       Decimal            @db.Decimal(14, 2)
+  status                FundingTrailStatus @default(OPEN)
+  createdAt             DateTime           @default(now()) @db.Timestamptz(6)
+  updatedAt             DateTime           @updatedAt @db.Timestamptz(6)
+
+  property         Property                 @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  owner            User                     @relation(fields: [ownerUserId], references: [id])
+  sourceTransaction BankTransaction?        @relation("FundingTrailSource", fields: [sourceBankTransactionId], references: [id])
+  allocations      FundingTrailAllocation[]
+  capitalConcepts  CapitalConcept[]
+  bankSplits       BankTransactionSplit[]
+
+  @@index([propertyId, ownerUserId, status])
+}
+
+model FundingTrailAllocation {
+  id                    String   @id @default(uuid()) @db.Uuid
+  fundingTrailId        String   @db.Uuid
+  amount                Decimal  @db.Decimal(14, 2)
+  capitalConceptId      String?  @db.Uuid
+  bankTransactionSplitId String? @db.Uuid
+  extraordinaryRepaymentId String? @db.Uuid
+  createdAt             DateTime @default(now()) @db.Timestamptz(6)
+
+  fundingTrail           FundingTrail           @relation(fields: [fundingTrailId], references: [id], onDelete: Cascade)
+  capitalConcept         CapitalConcept?        @relation(fields: [capitalConceptId], references: [id])
+  bankTransactionSplit   BankTransactionSplit?  @relation(fields: [bankTransactionSplitId], references: [id])
+  extraordinaryRepayment ExtraordinaryRepayment? @relation(fields: [extraordinaryRepaymentId], references: [id])
+
+  @@index([fundingTrailId])
+}
+
+// --- Equalization ------------------------------------------------------------
+
+model EqualizationPolicy {
+  id            String                 @id @default(uuid()) @db.Uuid
+  propertyId    String                 @db.Uuid
+  policyType    EqualizationPolicyType
+  parameters    Json
+  effectiveFrom DateTime               @db.Date
+  effectiveTo   DateTime?              @db.Date
+  status        PolicyRecordStatus     @default(DRAFT)
+  createdAt     DateTime               @default(now()) @db.Timestamptz(6)
+  updatedAt     DateTime               @updatedAt @db.Timestamptz(6)
+
+  property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@index([propertyId, effectiveFrom])
+}
+
+model ResidualSequenceState {
+  id            String               @id @default(uuid()) @db.Uuid
+  propertyId    String               @db.Uuid
+  sequenceKind  ResidualSequenceKind
+  nextRecipient OwnerCode
+  turnCount     Int                  @default(0)
+  createdAt     DateTime             @default(now()) @db.Timestamptz(6)
+  updatedAt     DateTime             @updatedAt @db.Timestamptz(6)
+
+  property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@unique([propertyId, sequenceKind])
+}
+
+// --- Mortgage ----------------------------------------------------------------
+
+model MortgageLoan {
+  id                     String              @id @default(uuid()) @db.Uuid
+  propertyId             String              @db.Uuid
+  initialPrincipal       Decimal             @db.Decimal(14, 2)
+  annualInterestRate     Decimal             @db.Decimal(10, 6)
+  termMonths             Int
+  startDate              DateTime            @db.Date
+  amortizationMethod     AmortizationMethod?
+  paymentDay             Int?
+  firstInstallmentDate   DateTime?           @db.Date
+  monthlyPaymentAmount   Decimal?            @db.Decimal(14, 2)
+  scheduleVersion        Int                 @default(1)
+  status                 MortgageLoanStatus  @default(ACTIVE)
+  createdAt              DateTime            @default(now()) @db.Timestamptz(6)
+  updatedAt              DateTime            @updatedAt @db.Timestamptz(6)
+
+  property                Property                      @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  ledgerAccounts          Account[]
+  installmentProjections  MortgageInstallmentProjection[]
+  installmentActuals      MortgageInstallmentActual[]
+  extraordinaryRepayments ExtraordinaryRepayment[]
+}
+
+model MortgageInstallmentProjection {
+  id               String   @id @default(uuid()) @db.Uuid
+  mortgageLoanId   String   @db.Uuid
+  scheduleVersion  Int
+  periodIndex      Int
+  dueDate          DateTime? @db.Date
+  openingPrincipal Decimal  @db.Decimal(14, 2)
+  interestAmount   Decimal  @db.Decimal(14, 2)
+  principalAmount  Decimal  @db.Decimal(14, 2)
+  paymentAmount    Decimal  @db.Decimal(14, 2)
+  closingPrincipal Decimal  @db.Decimal(14, 2)
+  createdAt        DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt        DateTime @updatedAt @db.Timestamptz(6)
+
+  mortgageLoan MortgageLoan @relation(fields: [mortgageLoanId], references: [id], onDelete: Cascade)
+
+  @@unique([mortgageLoanId, scheduleVersion, periodIndex])
+}
+
+model MortgageInstallmentActual {
+  id               String                    @id @default(uuid()) @db.Uuid
+  mortgageLoanId   String                    @db.Uuid
+  periodIndex      Int
+  dueDate          DateTime?                 @db.Date
+  actualAmount     Decimal?                  @db.Decimal(14, 2)
+  bankTransactionId String?                  @db.Uuid
+  status           MortgageInstallmentStatus @default(SCHEDULED)
+  createdAt        DateTime                  @default(now()) @db.Timestamptz(6)
+  updatedAt        DateTime                  @updatedAt @db.Timestamptz(6)
+
+  mortgageLoan    MortgageLoan     @relation(fields: [mortgageLoanId], references: [id], onDelete: Cascade)
+  bankTransaction BankTransaction? @relation(fields: [bankTransactionId], references: [id])
+
+  @@unique([mortgageLoanId, periodIndex])
+}
+
+model ExtraordinaryRepayment {
+  id               String                       @id @default(uuid()) @db.Uuid
+  mortgageLoanId   String                       @db.Uuid
+  amount           Decimal                      @db.Decimal(14, 2)
+  paymentDate      DateTime                     @db.Date
+  effect           ExtraordinaryRepaymentEffect @default(REDUCE_TERM)
+  bankTransactionId String?                     @db.Uuid
+  notes            String?
+  createdAt        DateTime                     @default(now()) @db.Timestamptz(6)
+  updatedAt        DateTime                     @updatedAt @db.Timestamptz(6)
+
+  mortgageLoan            MortgageLoan             @relation(fields: [mortgageLoanId], references: [id], onDelete: Cascade)
+  bankTransaction         BankTransaction?         @relation(fields: [bankTransactionId], references: [id])
+  fundingTrailAllocations FundingTrailAllocation[]
+
+  @@index([mortgageLoanId, paymentDate])
+}
+
+// --- Categories & allocation -------------------------------------------------
+
+model ExpenseCategory {
+  id                     String   @id @default(uuid()) @db.Uuid
+  propertyId             String   @db.Uuid
+  key                    String
+  name                   String
+  isCapitalEligibleDefault Boolean @default(false)
+  createdAt              DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt              DateTime @updatedAt @db.Timestamptz(6)
+
+  property           Property               @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  allocationRules      AllocationRule[]
+  accounts             Account[]
+  bankTransactionSplits BankTransactionSplit[]
+
+  @@unique([propertyId, key])
+}
+
+model IncomeCategory {
+  id         String   @id @default(uuid()) @db.Uuid
+  propertyId String   @db.Uuid
+  key        String
+  name       String
+  isDefault  Boolean  @default(false)
+  createdAt  DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt  DateTime @updatedAt @db.Timestamptz(6)
+
+  property            Property               @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  accounts            Account[]
+  bankTransactionSplits BankTransactionSplit[]
+
+  @@unique([propertyId, key])
+}
+
+model AllocationRule {
+  id                String    @id @default(uuid()) @db.Uuid
+  propertyId        String    @db.Uuid
+  expenseCategoryId String    @db.Uuid
+  effectiveFrom     DateTime  @db.Date
+  effectiveTo       DateTime? @db.Date
+  createdAt         DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt         DateTime  @updatedAt @db.Timestamptz(6)
+
+  property        Property              @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  expenseCategory ExpenseCategory       @relation(fields: [expenseCategoryId], references: [id], onDelete: Cascade)
+  shares          AllocationRuleShare[]
+
+  @@index([expenseCategoryId, effectiveFrom])
+}
+
+model AllocationRuleShare {
+  ruleId       String  @db.Uuid
+  ownerUserId  String  @db.Uuid
+  sharePercent Decimal @db.Decimal(5, 2)
+
+  rule  AllocationRule @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+  owner User           @relation(fields: [ownerUserId], references: [id])
+
+  @@id([ruleId, ownerUserId])
+}
+
+// --- Bank import & transactions ----------------------------------------------
+
+model BankImportProfile {
+  id                 String   @id @default(uuid()) @db.Uuid
+  propertyId         String   @db.Uuid
+  key                String
+  name               String
+  delimiter          String   @default(",")
+  decimalSeparator   String   @default(",")
+  dateFormat         String   @default("DD/MM/YYYY")
+  columnMapping      Json
+  createdAt          DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt          DateTime @updatedAt @db.Timestamptz(6)
+
+  property Property          @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  batches  BankImportBatch[]
+
+  @@unique([propertyId, key])
+}
+
+model BankImportBatch {
+  id                String                @id @default(uuid()) @db.Uuid
+  propertyId        String                @db.Uuid
+  bankAccountId     String                @db.Uuid
+  profileId         String?               @db.Uuid
+  fingerprint       String
+  importedAt        DateTime              @default(now()) @db.Timestamptz(6)
+  importedByUserId  String                @db.Uuid
+  status            BankImportBatchStatus @default(PENDING)
+  documentId        String?               @db.Uuid
+  createdAt         DateTime              @default(now()) @db.Timestamptz(6)
+  updatedAt         DateTime              @updatedAt @db.Timestamptz(6)
+
+  property      Property           @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  bankAccount   Account            @relation(fields: [bankAccountId], references: [id])
+  profile       BankImportProfile? @relation(fields: [profileId], references: [id])
+  importedBy    User               @relation(fields: [importedByUserId], references: [id])
+  document      Document?          @relation(fields: [documentId], references: [id])
+  rows          BankImportRow[]
+  transactions  BankTransaction[]
+
+  @@unique([bankAccountId, fingerprint])
+  @@index([propertyId, importedAt])
+}
+
+model BankImportRow {
+  id              String              @id @default(uuid()) @db.Uuid
+  bankImportBatchId String            @db.Uuid
+  rowIndex        Int
+  rawPayload      Json
+  bankTransactionId String?           @db.Uuid
+  duplicateOfRowId  String?            @db.Uuid
+  status          BankImportRowStatus @default(CREATED)
+  createdAt       DateTime            @default(now()) @db.Timestamptz(6)
+
+  batch           BankImportBatch  @relation(fields: [bankImportBatchId], references: [id], onDelete: Cascade)
+  bankTransaction BankTransaction? @relation(fields: [bankTransactionId], references: [id])
+  duplicateOf     BankImportRow?   @relation("ImportRowDuplicate", fields: [duplicateOfRowId], references: [id])
+  duplicates      BankImportRow[]  @relation("ImportRowDuplicate")
+
+  @@unique([bankImportBatchId, rowIndex])
+}
+
+model BankTransaction {
+  id                    String                   @id @default(uuid()) @db.Uuid
+  propertyId            String                   @db.Uuid
+  bankAccountId         String                   @db.Uuid
+  bankImportBatchId     String?                  @db.Uuid
+  bookingDate           DateTime                 @db.Date
+  valueDate             DateTime?                @db.Date
+  effectiveDateOverride DateTime?                @db.Date
+  direction             BankTransactionDirection
+  amount                Decimal                  @db.Decimal(14, 2)
+  counterparty          String?
+  reference             String?
+  description           String?
+  duplicateHash         String?
+  status                BankTransactionStatus    @default(IMPORTED)
+  capitalState          CapitalCashState         @default(NONE)
+  isExternalOwnerPayment Boolean                 @default(false)
+  reversesTransactionId String?                  @db.Uuid
+  postedAt              DateTime?                @db.Timestamptz(6)
+  postedByUserId        String?                  @db.Uuid
+  reconciledAt          DateTime?                @db.Timestamptz(6)
+  createdAt             DateTime                 @default(now()) @db.Timestamptz(6)
+  updatedAt             DateTime                 @updatedAt @db.Timestamptz(6)
+
+  property              Property                    @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  bankAccount           Account                     @relation(fields: [bankAccountId], references: [id])
+  bankImportBatch       BankImportBatch?            @relation(fields: [bankImportBatchId], references: [id])
+  postedBy              User?                       @relation("BankTxnPostedBy", fields: [postedByUserId], references: [id])
+  reversesTransaction   BankTransaction?            @relation("BankTxnReversal", fields: [reversesTransactionId], references: [id])
+  reversedBy            BankTransaction[]           @relation("BankTxnReversal")
+  splits                BankTransactionSplit[]
+  importRows            BankImportRow[]
+  fundingTrailsSourced  FundingTrail[]              @relation("FundingTrailSource")
+  mortgageInstallmentActuals MortgageInstallmentActual[]
+  extraordinaryRepayments ExtraordinaryRepayment[]
+
+  @@index([bankAccountId, bookingDate])
+  @@index([propertyId, duplicateHash])
+}
+
+model BankTransactionSplit {
+  id                  String          @id @default(uuid()) @db.Uuid
+  bankTransactionId   String          @db.Uuid
+  sequence            Int
+  amount              Decimal         @db.Decimal(14, 2)
+  treatment           SplitTreatment
+  expenseCategoryId   String?         @db.Uuid
+  incomeCategoryId    String?         @db.Uuid
+  fundingMode         FundingMode     @default(UNATTRIBUTED)
+  fundingOwnerUserId  String?         @db.Uuid
+  fundingTrailId      String?         @db.Uuid
+  capitalConceptId    String?         @db.Uuid
+  notes               String?
+  supersededBySplitId String?         @unique @db.Uuid
+  createdAt           DateTime        @default(now()) @db.Timestamptz(6)
+  updatedAt           DateTime        @updatedAt @db.Timestamptz(6)
+
+  bankTransaction   BankTransaction          @relation(fields: [bankTransactionId], references: [id], onDelete: Cascade)
+  expenseCategory   ExpenseCategory?         @relation(fields: [expenseCategoryId], references: [id])
+  incomeCategory    IncomeCategory?          @relation(fields: [incomeCategoryId], references: [id])
+  fundingTrail      FundingTrail?            @relation(fields: [fundingTrailId], references: [id])
+  supersededBy      BankTransactionSplit?    @relation("SplitVersion", fields: [supersededBySplitId], references: [id])
+  supersedes        BankTransactionSplit?    @relation("SplitVersion")
+  journalLines      JournalLine[]
+  fundingTrailAllocations FundingTrailAllocation[]
+
+  @@unique([bankTransactionId, sequence])
+}
+
+// --- Documents & audit -------------------------------------------------------
+
+model Document {
+  id                     String   @id @default(uuid()) @db.Uuid
+  propertyId             String   @db.Uuid
+  storagePath            String
+  originalFilename       String
+  mimeType               String
+  byteSize               BigInt
+  checksumSha256         String
+  uploadedByUserId       String   @db.Uuid
+  uploadedAt             DateTime @default(now()) @db.Timestamptz(6)
+  supersededByDocumentId String?  @unique @db.Uuid
+  createdAt              DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt              DateTime @updatedAt @db.Timestamptz(6)
+
+  property       Property          @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  uploadedBy     User              @relation(fields: [uploadedByUserId], references: [id])
+  supersededBy   Document?         @relation("DocumentVersion", fields: [supersededByDocumentId], references: [id])
+  supersedes     Document?         @relation("DocumentVersion")
+  bankImportBatches BankImportBatch[]
+  links          DocumentLink[]
+
+  @@index([propertyId, checksumSha256])
+}
+
+model DocumentLink {
+  documentId String @db.Uuid
+  entityType String
+  entityId   String @db.Uuid
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@id([documentId, entityType, entityId])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  propertyId String?  @db.Uuid
+  actorUserId String? @db.Uuid
+  at         DateTime @default(now()) @db.Timestamptz(6)
+  action     String
+  entityType String
+  entityId   String   @db.Uuid
+  beforeJson Json?
+  afterJson  Json?
+  reason     String?
+
+  property Property? @relation(fields: [propertyId], references: [id])
+  actor    User?     @relation(fields: [actorUserId], references: [id])
+
+  @@index([entityType, entityId, at])
+}
