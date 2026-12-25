@@ -8,10 +8,6 @@ import { getUserForSessionToken } from "@/lib/auth/session";
 const databaseUrl = process.env.DATABASE_URL;
 const prisma = databaseUrl ? new PrismaClient() : null;
 
-function runSeed(): void {
-  execSync("npm run db:seed", { stdio: "pipe", env: process.env });
-}
-
 describe.runIf(Boolean(databaseUrl))("auth sessions", () => {
   beforeAll(async () => {
     resetIntegrationDatabase();
