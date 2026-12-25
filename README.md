@@ -6,9 +6,17 @@ This repository follows **Spec-Driven Development (SDD)**. Specifications are th
 
 ## Current status
 
-**MVP specification approved (2026-12-25).** Remaining SDD business-rule gaps are closed under [docs/decisions/2026-12-25-mvp-defaults-delegation.md](docs/decisions/2026-12-25-mvp-defaults-delegation.md). Implementation starts with [specs/00-product/mvp/tasks.md](specs/00-product/mvp/tasks.md) **PR-T1** after the docs PR merges.
+**MVP implementation in progress (PR-T1+).** Spec and domain rules: [specs/00-product/mvp/](specs/00-product/mvp/). Capital transition graph **T-01 through T-58** is approved; operational posting of initial concepts remains pending.
 
-Application code and migrations are not in this repository phase yet. Capital transition graph **T-01 through T-58** is approved; operational posting of initial concepts is not.
+### Local development commands
+
+```bash
+cp .env.example .env   # adjust for local Postgres when using Docker Compose
+npm ci
+npm run dev            # Next.js App Router
+npm run lint && npm run typecheck && npm run test:run && npm run build
+docker compose up -d   # skeleton app + PostgreSQL 16 (no production secrets)
+```
 
 | MVP artifact | Path |
 |--------------|------|
@@ -47,7 +55,7 @@ specs/
   02-features/          One folder per feature (spec before code)
   templates/            Spec and ADR templates
 src/
-  domain/               Financial entities and rules (empty until approved)
+  domain/               Pure financial domain engine (no React / Prisma)
   application/          Use cases / orchestration
   infrastructure/       Database, imports, storage adapters
   presentation/         Next.js UI
@@ -114,16 +122,14 @@ Never implement undocumented business rules. Never invent financial data. Never 
 
 Monetary values must use Decimal arithmetic. JavaScript floating-point must never be used for money.
 
-## Getting started (documentation phase)
+## Getting started
 
 1. Read the product vision and glossary.
-2. Review architectural decisions and open questions.
-3. Choose the next feature folder under `specs/02-features/`.
-4. Complete and approve its `spec.md` before any implementation work.
+2. Follow [specs/00-product/mvp/tasks.md](specs/00-product/mvp/tasks.md) for implementation order.
+3. For new features beyond MVP, complete and approve `spec.md` under `specs/02-features/` before code.
 
-## Explicitly out of scope right now
+## Explicitly out of scope in PR-T1
 
-- Application business logic
-- Prisma schema and migrations
-- Docker runtime configuration with real secrets
+- Prisma schema, migrations, and auth (PR-T2 onward)
+- Bank import, full UI, and production deployment secrets
 - Import of real bank statements or personal documents
