@@ -304,8 +304,6 @@ export function createCorrectedVersion(params: {
   };
 }
 
-// Fix createCorrectedVersion - I made a mistake. Let me fix it in the file.
-
 function applyFirstApproval(
   concept: CapitalConcept,
   approver: Owner,
