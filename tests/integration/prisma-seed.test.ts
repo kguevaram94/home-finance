@@ -46,7 +46,9 @@ describe.runIf(Boolean(databaseUrl))("prisma seed integration", () => {
   });
 
   it("keeps initial capital concepts in DRAFT without journal entries", async () => {
-    const concepts = await prisma!.capitalConcept.findMany();
+    const concepts = await prisma!.capitalConcept.findMany({
+      where: { isInitialCapital: true },
+    });
     expect(concepts).toHaveLength(9);
     expect(concepts.every((c) => c.reviewStatus === "DRAFT")).toBe(true);
     expect(concepts.every((c) => c.recognitionJournalEntryId === null)).toBe(

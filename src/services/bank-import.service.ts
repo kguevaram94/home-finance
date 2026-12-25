@@ -299,10 +299,21 @@ export async function commitBankImport(params: {
         },
       });
 
-      await tx.bankImportRow.create({
-        data: {
+      await tx.bankImportRow.upsert({
+        where: {
+          bankImportBatchId_rowIndex: {
+            bankImportBatchId: batch.id,
+            rowIndex: row.rowIndex,
+          },
+        },
+        create: {
           bankImportBatchId: batch.id,
           rowIndex: row.rowIndex,
+          rawPayload: parsed,
+          status: dup ? BankImportRowStatus.DUPLICATE : BankImportRowStatus.CREATED,
+          bankTransactionId: txn.id,
+        },
+        update: {
           rawPayload: parsed,
           status: dup ? BankImportRowStatus.DUPLICATE : BankImportRowStatus.CREATED,
           bankTransactionId: txn.id,

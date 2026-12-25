@@ -53,6 +53,16 @@ describe.runIf(Boolean(databaseUrl))("mortgage installment split", () => {
   });
 
   afterAll(async () => {
+    if (prisma) {
+      await prisma.capitalConcept.deleteMany({
+        where: {
+          contributionKind: {
+            in: ["MORTGAGE_PRINCIPAL", "EXTRAORDINARY_PRINCIPAL"],
+          },
+          isInitialCapital: false,
+        },
+      });
+    }
     await prisma?.$disconnect();
   });
 
