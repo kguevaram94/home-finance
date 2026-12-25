@@ -6,7 +6,7 @@ This repository follows **Spec-Driven Development (SDD)**. Specifications are th
 
 ## Current status
 
-**MVP implementation in progress (PR-T1+).** Spec and domain rules: [specs/00-product/mvp/](specs/00-product/mvp/). Capital transition graph **T-01 through T-58** is approved; operational posting of initial concepts remains pending.
+**MVP implementation through PR-T5 (dashboard, reports, documents, deploy).** Spec and domain rules: [specs/00-product/mvp/](specs/00-product/mvp/). Capital transition graph **T-01 through T-58** is approved; operational posting of initial concepts remains pending (runtime data entry on the NAS).
 
 ### Local development commands
 
@@ -15,7 +15,8 @@ cp .env.example .env   # adjust for local Postgres when using Docker Compose
 npm ci
 npm run dev            # Next.js App Router
 npm run lint && npm run typecheck && npm run test:run && npm run build
-docker compose up -d   # skeleton app + PostgreSQL 16 (no production secrets)
+docker compose up -d   # app + PostgreSQL 16 + document volume (see docs/deployment/)
+./scripts/backup-daily.sh --dry-run   # Q-18 backup rehearsal
 npm run auth:set-password -- KEVIN 'dev-only-password'   # bootstrap Argon2id hashes (PR-T3)
 ```
 
@@ -62,7 +63,7 @@ src/
   presentation/         Next.js UI
 tests/                  Unit, integration, acceptance
 docker/                 Compose and NAS deployment assets
-prisma/                 Schema and migrations (not created yet)
+prisma/                 Schema and migrations
 storage/documents/      Document storage mount point (gitignored contents)
 scripts/                Operational scripts
 ```
