@@ -1,6 +1,6 @@
 import { PrismaClient } from "@prisma/client";
-import { execSync } from "node:child_process";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { resetIntegrationDatabase } from "./helpers/db";
 import { commitBankImport } from "@/services/bank-import.service";
 
 const databaseUrl = process.env.DATABASE_URL;
@@ -16,8 +16,7 @@ describe.runIf(Boolean(databaseUrl))("bank import", () => {
   let actorId: string;
 
   beforeAll(async () => {
-    execSync("npm run db:migrate", { stdio: "pipe", env: process.env });
-    execSync("npm run db:seed", { stdio: "pipe", env: process.env });
+    resetIntegrationDatabase();
     const property = await prisma!.property.findFirstOrThrow();
     propertyId = property.id;
     const account = await prisma!.account.findFirstOrThrow({

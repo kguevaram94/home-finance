@@ -1,6 +1,7 @@
 import { PrismaClient } from "@prisma/client";
 import { execSync } from "node:child_process";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { resetIntegrationDatabase } from "./helpers/db";
 
 const databaseUrl = process.env.DATABASE_URL;
 
@@ -15,8 +16,7 @@ function runSeed(): void {
 
 describe.runIf(Boolean(databaseUrl))("prisma seed integration", () => {
   beforeAll(async () => {
-    execSync("npm run db:migrate", { stdio: "pipe", env: process.env });
-    runSeed();
+    resetIntegrationDatabase();
     runSeed();
   });
 

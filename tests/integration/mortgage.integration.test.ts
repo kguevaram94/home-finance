@@ -3,8 +3,8 @@ import {
   OwnerCode,
   PrismaClient,
 } from "@prisma/client";
-import { execSync } from "node:child_process";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { resetIntegrationDatabase } from "./helpers/db";
 import { MortgageServiceError } from "@/services/mortgage.service";
 import {
   generateMortgageProjections,
@@ -24,8 +24,7 @@ describe.runIf(Boolean(databaseUrl))("mortgage installment split", () => {
   let actorId: string;
 
   beforeAll(async () => {
-    execSync("npm run db:migrate", { stdio: "pipe", env: process.env });
-    execSync("npm run db:seed", { stdio: "pipe", env: process.env });
+    resetIntegrationDatabase();
     const property = await prisma!.property.findFirstOrThrow();
     propertyId = property.id;
     const loan = await prisma!.mortgageLoan.findFirstOrThrow({
@@ -53,16 +52,6 @@ describe.runIf(Boolean(databaseUrl))("mortgage installment split", () => {
   });
 
   afterAll(async () => {
-    if (prisma) {
-      await prisma.capitalConcept.deleteMany({
-        where: {
-          contributionKind: {
-            in: ["MORTGAGE_PRINCIPAL", "EXTRAORDINARY_PRINCIPAL"],
-          },
-          isInitialCapital: false,
-        },
-      });
-    }
     await prisma?.$disconnect();
   });
 

@@ -15,6 +15,7 @@
     "db:migrate": "prisma migrate deploy",
     "db:migrate:dev": "prisma migrate dev",
     "db:seed": "prisma db seed",
+    "db:reset": "prisma migrate reset --force",
     "auth:set-password": "tsx prisma/set-password.ts"
   },
   "prisma": {

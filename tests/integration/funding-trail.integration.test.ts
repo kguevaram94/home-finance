@@ -1,6 +1,6 @@
 import { OwnerCode, PrismaClient } from "@prisma/client";
-import { execSync } from "node:child_process";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { resetIntegrationDatabase } from "./helpers/db";
 import { FundingTrailError } from "@/services/funding-trail.service";
 import {
   consumeFundingTrail,
@@ -16,8 +16,7 @@ describe.runIf(Boolean(databaseUrl))("funding trail", () => {
   let kevinId: string;
 
   beforeAll(async () => {
-    execSync("npm run db:migrate", { stdio: "pipe", env: process.env });
-    execSync("npm run db:seed", { stdio: "pipe", env: process.env });
+    resetIntegrationDatabase();
     const property = await prisma!.property.findFirstOrThrow();
     propertyId = property.id;
     const kevin = await prisma!.user.findFirstOrThrow({
@@ -103,6 +102,7 @@ describe.runIf(Boolean(databaseUrl))("funding trail", () => {
       where: {
         action: "FUNDING_TRAIL_OVER_CONSUMPTION_EXCEPTION",
         propertyId,
+        reason: "Prueba controlada PR-T3",
       },
       orderBy: { at: "desc" },
     });
