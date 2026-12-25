@@ -16,6 +16,7 @@ npm ci
 npm run dev            # Next.js App Router
 npm run lint && npm run typecheck && npm run test:run && npm run build
 docker compose up -d   # skeleton app + PostgreSQL 16 (no production secrets)
+npm run auth:set-password -- KEVIN 'dev-only-password'   # bootstrap Argon2id hashes (PR-T3)
 ```
 
 | MVP artifact | Path |
