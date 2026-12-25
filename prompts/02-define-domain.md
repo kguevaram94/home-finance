@@ -52,7 +52,7 @@ Funding attribution must be explicitly modeled.
 
 ## Equalization
 
-The system must support the approved initial difference of 8293 EUR from approved initial eligible capital (Kevin 26407 EUR, Beatriz 34700 EUR). Every listed concept is eligible. Q-02.P1, Q-02.P2, Q-02.P3, Q-02.P4, Q-02.P5, Q-02.P6, Q-02.P7, T-00, and T-59 are approved. Remaining Q-02 posting remains pending. T-01 through T-58 remain PENDIENTE. Q-02.P1, Q-02.P2, Q-02.P3, Q-02.P4, Q-02.P5, Q-02.P6, Q-02.P7, T-00, and T-59 do not mean these amounts are already posted.
+The system must support the approved initial difference of 8293 EUR from approved initial eligible capital (Kevin 26407 EUR, Beatriz 34700 EUR). Every listed concept is eligible. Q-02.P1, Q-02.P2, Q-02.P3, Q-02.P4, Q-02.P5, Q-02.P6, Q-02.P7, T-00, and T-59 are approved. Remaining Q-02 posting remains pending. T-01 through T-58 are approved (Kevin and Beatriz, 2026-12-25); the transition graph is documented in specs/01-domain/capital-concept-transition-graph.md. Q-02.P1, Q-02.P2, Q-02.P3, Q-02.P4, Q-02.P5, Q-02.P6, Q-02.P7, T-00, and T-59 do not mean these amounts are already posted.
 
 The approved MVP equalization policy is a monthly net capital difference of 200 EUR in favor of Kevin.
 EQ-8 is approved: D_applied = min(D_target, P, remaining balance);

@@ -1,6 +1,6 @@
 # Monetary Precision and Rounding
 
-Status: **approved for Q-11** (Q-11.P1 through Q-11.P10 **APROBADA POR AMBOS PROPIETARIOS**; Q-11 **RESUELTA / CERRADA DOCUMENTALMENTE**. Closing Q-11 does not resolve Q-02, funding, capital recognition timing, Q-09, or other blockers external to Q-11. Approved Q-02.P1, Q-02.P2, Q-02.P3, Q-02.P4, Q-02.P5, Q-02.P6, Q-02.P7, T-00, and T-59 do not close Q-02. T-01 through T-58 remain PENDIENTE.)
+Status: **approved for Q-11** (Q-11.P1 through Q-11.P10 **APROBADA POR AMBOS PROPIETARIOS**; Q-11 **RESUELTA / CERRADA DOCUMENTALMENTE**. Closing Q-11 does not resolve Q-02, funding, capital recognition timing, Q-09, or other blockers external to Q-11. Approved Q-02.P1, Q-02.P2, Q-02.P3, Q-02.P4, Q-02.P5, Q-02.P6, Q-02.P7, T-00, and T-59 do not close Q-02. T-01 through T-58 are approved (Kevin and Beatriz, 2026-12-25); the transition graph is documented in specs/01-domain/capital-concept-transition-graph.md.)
 
 Related ADR: [ADR-0002](../../docs/architecture/decisions/ADR-0002-decimal-money.md)
 

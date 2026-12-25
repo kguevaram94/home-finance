@@ -34,7 +34,7 @@ Equalization is distinct from bank balance, expense sharing, mortgage outstandin
 ## Consequences
 
 - Domain documents can specify the approved formula and worked examples
-- Equalization **execution** remains blocked on remaining Q-02 posting and funding. Q-11 is closed documentarily and is no longer an open rounding blocker. Q-02.P1, Q-02.P2, Q-02.P3, Q-02.P4, Q-02.P5, Q-02.P6, Q-02.P7, T-00, and T-59 are approved and do not close Q-02. T-01 through T-58 remain PENDIENTE.
+- Equalization **execution** remains blocked on remaining Q-02 posting and funding. Q-11 is closed documentarily and is no longer an open rounding blocker. Q-02.P1, Q-02.P2, Q-02.P3, Q-02.P4, Q-02.P5, Q-02.P6, Q-02.P7, T-00, and T-59 are approved and do not close Q-02. T-01 through T-58 are approved (Kevin and Beatriz, 2026-12-25); the transition graph is documented in specs/01-domain/capital-concept-transition-graph.md.
 - Avoids locking the household into a wrong catch-up formula for unresolved operational questions
 - Prevents mixing expense settlement (Q-21) with capital equalization
 
