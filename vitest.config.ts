@@ -9,6 +9,8 @@ export default defineConfig({
       "tests/**/*.test.ts",
     ],
     environment: "node",
+    // Integration tests share one PostgreSQL database (CI service container).
+    fileParallelism: !process.env.DATABASE_URL,
   },
   resolve: {
     alias: {

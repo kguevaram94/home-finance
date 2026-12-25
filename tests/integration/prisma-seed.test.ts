@@ -6,6 +6,19 @@ const databaseUrl = process.env.DATABASE_URL;
 
 const prisma = databaseUrl ? new PrismaClient() : null;
 
+/** Catalog keys from `prisma/seed.ts` INITIAL_CAPITAL_SEED (version 1). */
+const SEEDED_INITIAL_CONCEPT_KEYS = [
+  "kevin-arras",
+  "kevin-tasacion",
+  "kevin-broker-hipotecario",
+  "kevin-inmobiliaria",
+  "beatriz-inmobiliaria",
+  "beatriz-gnr",
+  "beatriz-entrada-no-financiada",
+  "beatriz-itp",
+  "beatriz-seguros-primer-ano",
+] as const;
+
 function runSeed(): void {
   execSync("npm run db:seed", {
     stdio: "pipe",
@@ -46,14 +59,27 @@ describe.runIf(Boolean(databaseUrl))("prisma seed integration", () => {
   });
 
   it("keeps initial capital concepts in DRAFT without journal entries", async () => {
-    const concepts = await prisma!.capitalConcept.findMany();
+    const property = await prisma!.property.findFirstOrThrow();
+    const concepts = await prisma!.capitalConcept.findMany({
+      where: {
+        propertyId: property.id,
+        version: 1,
+        conceptKey: { in: [...SEEDED_INITIAL_CONCEPT_KEYS] },
+      },
+    });
     expect(concepts).toHaveLength(9);
     expect(concepts.every((c) => c.reviewStatus === "DRAFT")).toBe(true);
     expect(concepts.every((c) => c.recognitionJournalEntryId === null)).toBe(
       true,
     );
-    const journalCount = await prisma!.journalEntry.count();
-    expect(journalCount).toBe(0);
+    const linkedJournals = await prisma!.journalEntry.count({
+      where: {
+        capitalRecognitions: {
+          some: { id: { in: concepts.map((c) => c.id) } },
+        },
+      },
+    });
+    expect(linkedJournals).toBe(0);
   });
 
   it("seeds mortgage reference without invented installment", async () => {
