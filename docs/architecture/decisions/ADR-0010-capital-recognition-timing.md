@@ -37,7 +37,8 @@ CR-A and CR-B are rejected for MVP because they allow double-counting or weak ca
 
 - FundingTrail service is required in MVP (PR-T3).
 - Equalization gap `G` changes only on **posted** recognized capital, including extraordinary repayments.
-- Approved initial eligible capital remains individually postable via Q-02; eligibility (Q-03) is unchanged.
+- Approved initial eligible capital remains individually postable via Q-02 (transition graph T-01–T-58 approved 2026-12-25); eligibility (Q-03) is unchanged.
+- Double-counting is a domain defect, not a reporting footnote.
 
 ## Alternatives considered
 

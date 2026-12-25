@@ -8,7 +8,7 @@ This repository follows **Spec-Driven Development (SDD)**. Specifications are th
 
 **MVP specification approved (2026-12-25).** Remaining SDD business-rule gaps are closed under [docs/decisions/2026-12-25-mvp-defaults-delegation.md](docs/decisions/2026-12-25-mvp-defaults-delegation.md). Implementation starts with [specs/00-product/mvp/tasks.md](specs/00-product/mvp/tasks.md) **PR-T1** after the docs PR merges.
 
-Application code and migrations are not in this repository phase yet. Capital transition candidates **T-01 through T-58** still require bilateral approval.
+Application code and migrations are not in this repository phase yet. Capital transition graph **T-01 through T-58** is approved; operational posting of initial concepts is not.
 
 | MVP artifact | Path |
 |--------------|------|

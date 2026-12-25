@@ -1,6 +1,6 @@
 # Capital Attribution
 
-Status: **approved** for funding and recognition timing (2026-12-25 delegation); initial eligibility on 2026-12-21; EQ-8 approved on 2026-12-21, Q-02.P1 documentary evidence and dual approval of initial capital approved on 2026-12-21, Q-02.P2 catalog of review statuses approved on 2026-12-21, Q-02.P3 procedure when approval is withheld or refused approved on 2026-12-21, Q-02.P4 granularity of recognition journal entries approved on 2026-12-21, Q-02.P5 acceptance criteria for supporting documents approved on 2026-12-21, Q-02.P6 application of those rules to later, non-initial capital contributions, Q-02.P7 principles of the transition graph, T-00 creation of a capital concept, and T-59 permanence in `PENDING_APPROVAL` approved on 2026-12-21. Q-02 remains open. T-01 through T-58 remain PENDIENTE.
+Status: **approved** for funding and recognition timing (2026-12-25 delegation); initial eligibility on 2026-12-21; EQ-8 and Q-02.P1–P7, T-00, T-59 on 2026-12-21; **T-01 through T-58** transition graph approved 2026-12-25. Q-02 remains open until each initial concept is posted operationally. See [capital-concept-transition-graph.md](capital-concept-transition-graph.md).
 
 ---
 
@@ -199,7 +199,7 @@ Approved Q-02.P7 principles of the transition graph:
 7. The Q-02.P3 rejection and corrected-new-version rules remain in force.
 8. Historical immutability remains in force. Previous approvals, evidence, and decisions are not overwritten.
 
-Q-02.P7 does not modify Q-02.P1, Q-02.P2, Q-02.P3, Q-02.P4, Q-02.P5, or Q-02.P6. It does not modify the approved Q-11 decisions. It does not approve the candidate transition table. The complete candidate table, with every undefined transition marked PENDIENTE, is recorded in [decision-workshop.md](decision-workshop.md). Candidate transitions remain analysis until both owners approve them. Q-02.P7 does not assign a review status to any currently identified initial concept that has not yet been reviewed, and it does not mean those amounts, or any later contribution, are already posted.
+Q-02.P7 does not modify Q-02.P1, Q-02.P2, Q-02.P3, Q-02.P4, Q-02.P5, or Q-02.P6. It does not modify the approved Q-11 decisions. **T-01 through T-58** were approved on **2026-12-25** (twelve allowed transitions, forty-four prohibited, lifecycle rules T-57 and T-58). The complete graph with eight Q-02.P7 fields per allowed transition is in [capital-concept-transition-graph.md](capital-concept-transition-graph.md); the summary table is in [decision-workshop.md](decision-workshop.md). Q-02.P7 does not assign a review status to any currently identified initial concept that has not yet been reviewed, and it does not mean those amounts, or any later contribution, are already posted.
 
 Approved T-00 creation of a capital concept:
 
@@ -210,7 +210,7 @@ Approved T-00 creation of a capital concept:
 5. Creation does not generate accounting recognition or a journal entry.
 6. After creation, the concept must follow the applicable rules of Q-02.P1 through Q-02.P6.
 
-T-00 eight fields required by Q-02.P7: origin — none, the concept does not yet exist; destination — `DRAFT`; conditions — a new capital concept is created, nature and attributed owner are identified; action — creation of the concept; authorized actor — this approval does not name a creating role beyond identifying the attributed owner, and Q-15 remains open; required evidence and approvals — creation does not require recognition approvals, and the concept must follow Q-02.P1 through Q-02.P6; history and versions — creation is recorded in history; accounting recognition — creation does not generate accounting recognition or a journal entry. T-00 does not assign `DRAFT` to any currently identified initial concept and does not approve T-01 through T-58.
+T-00 eight fields required by Q-02.P7: origin — none, the concept does not yet exist; destination — `DRAFT`; conditions — a new capital concept is created, nature and attributed owner are identified; action — creation of the concept; authorized actor — this approval does not name a creating role beyond identifying the attributed owner, and Q-15 remains open; required evidence and approvals — creation does not require recognition approvals, and the concept must follow Q-02.P1 through Q-02.P6; history and versions — creation is recorded in history; accounting recognition — creation does not generate accounting recognition or a journal entry. T-00 does not assign `DRAFT` to any currently identified initial concept. T-01 through T-58 were approved on 2026-12-25; see [capital-concept-transition-graph.md](capital-concept-transition-graph.md).
 
 Approved T-59 permanence in `PENDING_APPROVAL`:
 
@@ -220,7 +220,7 @@ Approved T-59 permanence in `PENDING_APPROVAL`:
 4. Mere passage of time does not generate an accounting journal entry.
 5. Later approvals and rejections require explicit and audited actions.
 
-T-59 is a permanence rule, not a transition between distinct states. T-59 eight fields required by Q-02.P7: origin — `PENDING_APPROVAL`; destination — `PENDING_APPROVAL`; conditions — neither owner has approved and no partial approval exists; action — no status-changing action; mere passage of time does not cause a transition; authorized actor — permanence requires no actor; later approvals and rejections require explicit audited actions whose graph transitions remain pending; required evidence and approvals — permanence requires no new evidence or approval; history and versions — mere passage of time does not create a new version; accounting recognition — mere passage of time does not generate a journal entry. T-59 does not approve T-17, T-18, or any other remaining candidate transition. Remaining candidate transitions T-01 through T-58 remain PENDIENTE.
+T-59 is a permanence rule, not a transition between distinct states. T-59 eight fields required by Q-02.P7: origin — `PENDING_APPROVAL`; destination — `PENDING_APPROVAL`; conditions — neither owner has approved and no partial approval exists; action — no status-changing action; mere passage of time does not cause a transition; authorized actor — permanence requires no actor; later approvals and rejections require explicit audited actions via approved transitions T-17, T-18, T-25, and T-26; required evidence and approvals — permanence requires no new evidence or approval; history and versions — mere passage of time does not create a new version; accounting recognition — mere passage of time does not generate a journal entry. T-59 does not itself execute T-17, T-18, T-25, or T-26; those transitions are approved separately (2026-12-25). The full transition graph is documented in [capital-concept-transition-graph.md](capital-concept-transition-graph.md).
 
 ---
 
@@ -333,5 +333,5 @@ Beatriz   = (P − D_applied) / 2
 
 | ID | Question |
 |----|----------|
-| CA-5 / Q-02 | **T-01 through T-58** remain `PENDIENTE`; operational posting of each initial concept. See [decision-workshop.md](decision-workshop.md). |
+| CA-5 / Q-02 | Operational posting of each initial concept using approved transitions (**T-01–T-58**). Amounts not auto-posted. |
 | Q-27 | **Resolved:** `external_owner_payment` / off-joint clearing with evidence (no personal ledger sync in MVP). |

@@ -54,7 +54,7 @@ Combined approved initials: 61107 EUR.
 Initial difference: 8293 EUR in favor of Beatriz.
 
 Amount, composition, and eligibility of every listed concept are confirmed by both owners.
-These amounts are not property equity or legal ownership. Q-02.P1, Q-02.P2, Q-02.P3, Q-02.P4, Q-02.P5, Q-02.P6, Q-02.P7, T-00, and T-59 are approved. Remaining Q-02 posting remains pending. T-01 through T-58 remain PENDIENTE. Q-02.P1, Q-02.P2, Q-02.P3, Q-02.P4, Q-02.P5, Q-02.P6, Q-02.P7, T-00, and T-59 do not mean these amounts are already posted.
+These amounts are not property equity or legal ownership. Q-02.P1, Q-02.P2, Q-02.P3, Q-02.P4, Q-02.P5, Q-02.P6, Q-02.P7, T-00, and T-59 are approved. Remaining Q-02 posting remains pending. T-01 through T-58 are approved (Kevin and Beatriz, 2026-12-25); the transition graph is documented in specs/01-domain/capital-concept-transition-graph.md. Q-02.P1, Q-02.P2, Q-02.P3, Q-02.P4, Q-02.P5, Q-02.P6, Q-02.P7, T-00, and T-59 do not mean these amounts are already posted.
 
 Expense allocation:
 - Mortgage interest: 50/50.

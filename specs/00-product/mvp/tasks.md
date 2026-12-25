@@ -21,7 +21,7 @@ Each block below is intended as **one pull request** to `main`, in order. Comple
   - [ ] EUR money via `decimal.js` (integer cents storage helpers)
   - [ ] Q-11 HALF-UP + alternating residual counters (equalization + independent 50/50 sequences)
   - [ ] EQ-8 equalization calculator with Q-11.P1–P8 precedence
-  - [ ] Q-02 capital concept state types + transition **guards** for approved T-00, T-59 (no DB); stubs for T-01–T-58 as `PENDIENTE`
+  - [ ] Q-02 capital concept state machine for approved **T-00, T-59, T-01–T-58** ([capital-concept-transition-graph.md](../../01-domain/capital-concept-transition-graph.md))
 - [ ] Unit tests: decimal precision, EQ-8 boundaries, Q-11 tie/residual/pending-cent cases, HALF-UP
 
 ### Acceptance
@@ -117,6 +117,5 @@ Each block below is intended as **one pull request** to `main`, in order. Comple
 
 ## Documentation follow-ups (can ride with relevant PRs)
 
-- Approve and implement **T-01 through T-58** transitions in domain + API as owners sign each row in [decision-workshop.md](../../01-domain/decision-workshop.md)
 - Tune CSV profile after first real export (runtime config only)
 - Post initial capital concepts through Q-02 workflow (operational data entry, not code defaults)

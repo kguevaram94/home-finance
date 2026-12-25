@@ -83,8 +83,7 @@ Prior approvals remain authoritative; this section closes remaining gaps only.
 
 | Item | Status |
 |------|--------|
-| **Q-02** transition graph | Candidate transitions **T-01 through T-58** remain `PENDIENTE` until bilateral approval ([decision-workshop.md](../../01-domain/decision-workshop.md)). |
-| **Initial concept posting** | Each listed initial concept requires evidence, dual approval, and explicit `POSTED` per Q-02; amounts/eligibility already approved (Q-03). |
+| **Q-02 operational posting** | Transition graph **T-01 through T-58** approved 2026-12-25 ([capital-concept-transition-graph.md](../../01-domain/capital-concept-transition-graph.md)). Each listed initial concept still needs evidence, dual approval, and explicit `POSTED` (e.g. **T-41**); amounts/eligibility approved (Q-03). |
 | **Runtime inputs** | Bank CSV profile tuning, opening bank balance, installment amount, emails, optional valuation and legal share. |
 
 ## 5. Non-functional requirements

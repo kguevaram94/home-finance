@@ -36,7 +36,7 @@ Equalization is distinct from bank balance, expense sharing, mortgage outstandin
 - Domain documents can specify the approved formula and worked examples
 - **Q-21 approved:** inter-owner expense settlement view is separate from capital equalization `G`.
 - Q-11 closed documentarily; funding via ADR-0010 CR-C.
-- T-01 through T-58 remain PENDIENTE for the capital concept state machine.
+- Transition graph **T-01–T-58** approved 2026-12-25; operational initial posting remains Q-02 open item.
 
 ## Alternatives considered
 

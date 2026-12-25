@@ -23,7 +23,7 @@ ADRs capture decisions that affect structure, financial integrity, or operations
 | [ADR-0007](ADR-0007-equalization-policy-catalog.md) | Equalization policy — monthly net difference, catalog retained | **accepted** for MVP (EQ-3,5,6,7, future versioning 2026-12-25) |
 | [ADR-0008](ADR-0008-historical-immutability.md) | Historical immutability and effective-dated rules | proposed; Q-11.P4 through Q-11.P10 historical figures stay attached to the stored rounding-policy version; Q-11 resolved and closed documentarily; Q-02.P2 history rules, Q-02.P3 new-version history, Q-02.P4 per-concept recognition-entry isolation, Q-02.P5 supporting-document review traceability, Q-02.P6 later-contribution history, Q-02.P7 transition-graph principles, T-00 creation history, and T-59 permanence recorded |
 | [ADR-0009](ADR-0009-financial-layers.md) | Seven financial layers remain distinct | proposed |
-| [ADR-0010](ADR-0010-capital-recognition-timing.md) | Capital recognition timing and funding trail (CR-C) | **accepted** (2026-12-25); Q-22 closed; T-01–T-58 still PENDIENTE |
+| [ADR-0010](ADR-0010-capital-recognition-timing.md) | Capital recognition timing and funding trail (CR-C) | **accepted** (2026-12-25); Q-22 closed |
 
 Use [specs/templates/adr.md](../../../specs/templates/adr.md) for new ADRs.
 
