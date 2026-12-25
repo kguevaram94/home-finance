@@ -5,8 +5,8 @@ import {
   Prisma,
   PrismaClient,
 } from "@prisma/client";
-import { execSync } from "node:child_process";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { resetIntegrationDatabase } from "./helpers/db";
 import { CapitalTransitionError } from "@/domain/capital-lifecycle";
 import {
   executeCapitalTransition,
@@ -27,8 +27,7 @@ async function users(): Promise<Record<OwnerCode, { id: string }>> {
 
 describe.runIf(Boolean(databaseUrl))("capital lifecycle integration", () => {
   beforeAll(async () => {
-    execSync("npm run db:migrate", { stdio: "pipe", env: process.env });
-    execSync("npm run db:seed", { stdio: "pipe", env: process.env });
+    resetIntegrationDatabase();
   });
 
   afterAll(async () => {

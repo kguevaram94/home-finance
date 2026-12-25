@@ -1,6 +1,7 @@
 import { PrismaClient } from "@prisma/client";
 import { execSync } from "node:child_process";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { resetIntegrationDatabase } from "./helpers/db";
 
 const databaseUrl = process.env.DATABASE_URL;
 
@@ -15,8 +16,7 @@ function runSeed(): void {
 
 describe.runIf(Boolean(databaseUrl))("prisma seed integration", () => {
   beforeAll(async () => {
-    execSync("npm run db:migrate", { stdio: "pipe", env: process.env });
-    runSeed();
+    resetIntegrationDatabase();
     runSeed();
   });
 
@@ -46,7 +46,9 @@ describe.runIf(Boolean(databaseUrl))("prisma seed integration", () => {
   });
 
   it("keeps initial capital concepts in DRAFT without journal entries", async () => {
-    const concepts = await prisma!.capitalConcept.findMany();
+    const concepts = await prisma!.capitalConcept.findMany({
+      where: { isInitialCapital: true },
+    });
     expect(concepts).toHaveLength(9);
     expect(concepts.every((c) => c.reviewStatus === "DRAFT")).toBe(true);
     expect(concepts.every((c) => c.recognitionJournalEntryId === null)).toBe(

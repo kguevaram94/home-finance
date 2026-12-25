@@ -9,6 +9,8 @@ export default defineConfig({
       "tests/**/*.test.ts",
     ],
     environment: "node",
+    // Integration suites share one Postgres DB; avoid parallel seed/migrate races.
+    fileParallelism: false,
   },
   resolve: {
     alias: {

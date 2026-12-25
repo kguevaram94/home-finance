@@ -1,21 +1,16 @@
 import { createHash, randomBytes } from "node:crypto";
 import { PrismaClient } from "@prisma/client";
-import { execSync } from "node:child_process";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { resetIntegrationDatabase } from "./helpers/db";
 import { hashPassword } from "@/lib/auth/password";
 import { getUserForSessionToken } from "@/lib/auth/session";
 
 const databaseUrl = process.env.DATABASE_URL;
 const prisma = databaseUrl ? new PrismaClient() : null;
 
-function runSeed(): void {
-  execSync("npm run db:seed", { stdio: "pipe", env: process.env });
-}
-
 describe.runIf(Boolean(databaseUrl))("auth sessions", () => {
   beforeAll(async () => {
-    execSync("npm run db:migrate", { stdio: "pipe", env: process.env });
-    runSeed();
+    resetIntegrationDatabase();
   });
 
   afterAll(async () => {
